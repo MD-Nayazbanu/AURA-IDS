@@ -1,0 +1,43 @@
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw and generated datasets
+data/raw/
+data/processed/
+data/imputed/
+
+# Network captures and generated flow data
+sensor/captures/
+sensor/flows/
+
+# Model binaries and generated checkpoints
+models/*.pkl
+models/*.joblib
+models/*.bin
+models/*.onnx
+models/*.pt
+models/*.pth
+
+# Temporary validation artifacts and backups
+sensor/validation/*.zip
+sensor/validation/*.csv
+sensor/validation/*_before_*.py
+sensor/validation/*_original.py
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
