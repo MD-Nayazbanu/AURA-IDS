@@ -38,12 +38,22 @@ class FlowMeter:
         return self.analyzer.finalized_flow_count
 
     def start_live(self, interface: str, promisc: bool = False) -> None:
+        with self.analyzer._flow_lock:
+            self.analyzer._live_capture_active = True
         try:
-            start_sniff(interface, self.analyzer.packet_callback, promisc=promisc)
+            start_sniff(
+                interface,
+                self.analyzer.packet_callback,
+                promisc=promisc,
+                maintenance_callback=self.analyzer.maintain_live_flows,
+                maintenance_interval=self.analyzer.LIVE_MAINTENANCE_INTERVAL_SECONDS,
+            )
         finally:
+            with self.analyzer._flow_lock:
+                self.analyzer._live_capture_active = False
             try:
-                self.analyzer.finalize_all()  # Ctrl+C / sniff end: flush open flows
+                self.analyzer.finalize_all()
             except KeyboardInterrupt:
-                pass  # second Ctrl+C during finalize: writer still gets closed
+                pass
             if self._writer is not None:
-                self._writer.close()  # flush CSV to disk on exit
+                self._writer.close()

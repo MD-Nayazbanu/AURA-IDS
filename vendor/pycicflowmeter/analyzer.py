@@ -1,5 +1,7 @@
 import logging
 import statistics
+import threading
+import time
 from collections import deque
 from typing import Callable, Dict, Optional, Tuple, List
 
@@ -64,6 +66,8 @@ class NetworkAnalyzer:
     """Network traffic analyzer class aligned with CICFlowMeter."""
     # Constants aligned with Java
     FLOW_TIMEOUT = 120_000_000  # 120 seconds in microseconds
+    LIVE_IDLE_TIMEOUT_SECONDS = 60.0
+    LIVE_MAINTENANCE_INTERVAL_SECONDS = 1.0
     FLOW_ACTIVITY_TIMEOUT = 5_000_000  # 5 seconds in microseconds
     MAX_PACKETS_PER_FLOW = 1000  # Optional memory management limit
     MIN_TIMESTAMP_JUMP = 1  # Minimum timestamp jump in microseconds
@@ -83,6 +87,9 @@ class NetworkAnalyzer:
             promisc: Whether to enable promiscuous mode
         """
         self.interface = interface
+        self._flow_lock = threading.RLock()
+        self._live_last_seen_monotonic = {}
+        self._live_capture_active = False
         self.flows: Dict[str, FlowStats] = {}
         self.finalized_flows: deque = deque(maxlen=1000)  # Store finalized flows
         self.logger = logging.getLogger(__name__)
@@ -299,7 +306,7 @@ class NetworkAnalyzer:
     def _finalize_flow(self, flow: FlowStats) -> None:
         """Finalize a flow's features."""
         try:
-            current_time = self.current_time_us
+            current_time = flow.last_seen if flow.last_seen is not None else self.current_time_us
 
             # Add final duration to cumulative connection duration
             if flow.start_time is not None:
@@ -428,9 +435,6 @@ class NetworkAnalyzer:
 
             # Update byte count
             flow.byte_count += payload_size
-            if flow.packet_count == 1:
-                flow.all_payload_sizes.append(payload_size)
-
             flow.all_payload_sizes.append(payload_size)
             # Update timing
             if flow.start_time is None:
@@ -542,7 +546,7 @@ class NetworkAnalyzer:
             payload_size = 0
             header_length = 0  # Or some reasonable default/error value
 
-    def packet_callback(self, packet) -> None:
+    def _process_packet(self, packet) -> None:
         """Process each captured packet."""
         try:
             flow_key = self._create_flow_key(packet)
@@ -691,11 +695,39 @@ class NetworkAnalyzer:
         except Exception as e:
             self.logger.error(f"Error processing packet: {str(e)}")
 
+    def packet_callback(self, packet) -> None:
+        """Process a packet safely and track live arrival time."""
+        with self._flow_lock:
+            self._process_packet(packet)
+            if self._live_capture_active:
+                flow_key = self._create_flow_key(packet)
+                if flow_key in self.flows:
+                    self._live_last_seen_monotonic[flow_key] = time.monotonic()
+
+    def maintain_live_flows(self) -> int:
+        """Finalize flows inactive during live capture; safe during packet silence."""
+        with self._flow_lock:
+            now = time.monotonic()
+            expired = [key for key, seen in self._live_last_seen_monotonic.items()
+                       if key in self.flows and now - seen >= self.LIVE_IDLE_TIMEOUT_SECONDS]
+            for key in expired:
+                self._finalize_flow(self.flows[key])
+                del self.flows[key]
+                self._live_last_seen_monotonic.pop(key, None)
+            for key in list(self._live_last_seen_monotonic):
+                if key not in self.flows:
+                    del self._live_last_seen_monotonic[key]
+            if expired:
+                self.logger.info("Finalized %d live idle flows", len(expired))
+            return len(expired)
+
     def finalize_all(self) -> None:
-        """Finalize every open flow (end of pcap file or Ctrl+C on live capture)."""
-        for flow_key in list(self.flows):
-            self._finalize_flow(self.flows[flow_key])
-            del self.flows[flow_key]
+        """Finalize every open flow safely and clear live tracking state."""
+        with self._flow_lock:
+            for flow_key in list(self.flows):
+                self._finalize_flow(self.flows[flow_key])
+                del self.flows[flow_key]
+            self._live_last_seen_monotonic.clear()
 
     def start_capture(self, count: Optional[int] = None) -> None:
         """Start capturing network traffic."""
