@@ -392,11 +392,11 @@ class NetworkAnalyzer:
                 else:
                     flow.tcp_seq_seen.add(seq_ack)
 
+
                 # --- Initial Window Size Capture (Java-compatible) ---
-                # --- Initial Window Size Capture (Java-compatible) ---
-                if is_forward and flow.packet_count == 1:
+                if is_forward and not flow.fwd_packets:
                     flow.init_win_bytes_forward = tcp_layer.window
-                elif not is_forward:
+                elif not is_forward and not flow.bwd_packets:
                     flow.init_win_bytes_backward = tcp_layer.window
             elif udp_layer:
                 protocol = "UDP"
@@ -598,7 +598,7 @@ class NetworkAnalyzer:
                             backward_ip = packet[IP].src if IP in packet else packet[IPv6].src
                             forward_port = tcp.dport
                             backward_port = tcp.sport
-                            is_forward = True
+                            is_forward = False
                         # Handle SYN only
                         elif tcp.flags & 0x02 and not (tcp.flags & 0x10):  # SYN only
                             forward_ip = packet[IP].src if IP in packet else packet[IPv6].src
@@ -653,7 +653,7 @@ class NetworkAnalyzer:
                         backward_ip = packet[IP].src if IP in packet else packet[IPv6].src
                         forward_port = tcp.dport
                         backward_port = tcp.sport
-                        is_forward = True
+                        is_forward = False
                     # Handle SYN only
                     elif tcp.flags & 0x02 and not (tcp.flags & 0x10):  # SYN only
                         forward_ip = packet[IP].src if IP in packet else packet[IPv6].src
