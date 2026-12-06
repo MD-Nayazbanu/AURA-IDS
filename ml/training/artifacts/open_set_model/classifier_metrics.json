@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.9991670137442732,
+  "macro_f1": 0.9901645316022613,
+  "weighted_f1": 0.9991652320643262,
+  "training_rows": 158642,
+  "validation_rows": 33614,
+  "features": 30,
+  "classes": [
+    "BENIGN",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator"
+  ],
+  "model": "ml\\training\\artifacts\\open_set_model\\open_set_lightgbm.pkl"
+}

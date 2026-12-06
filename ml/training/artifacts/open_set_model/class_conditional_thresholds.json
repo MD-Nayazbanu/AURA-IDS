@@ -1,0 +1,65 @@
+{
+    "target_fpr": 0.01,
+    "minimum_training_rows": 100,
+    "minimum_validation_rows": 30,
+    "models": {
+        "BENIGN": {
+            "training_rows": 69962,
+            "correct_validation_rows": 14619,
+            "threshold": 13.976142255140186,
+            "validation_fpr": 0.010055407346603734
+        },
+        "DDoS": {
+            "training_rows": 20933,
+            "correct_validation_rows": 4566,
+            "threshold": 7.515645212512601,
+            "validation_fpr": 0.010074463425317565
+        },
+        "DoS GoldenEye": {
+            "training_rows": 7208,
+            "correct_validation_rows": 1563,
+            "threshold": 8.959357200615012,
+            "validation_fpr": 0.010236724248240563
+        },
+        "DoS Hulk": {
+            "training_rows": 21893,
+            "correct_validation_rows": 4278,
+            "threshold": 9.782157747350503,
+            "validation_fpr": 0.010051425899953248
+        },
+        "DoS Slowhttptest": {
+            "training_rows": 3859,
+            "correct_validation_rows": 849,
+            "threshold": 29.14140039444574,
+            "validation_fpr": 0.0
+        },
+        "DoS slowloris": {
+            "training_rows": 4094,
+            "correct_validation_rows": 869,
+            "threshold": 8.573923187428589,
+            "validation_fpr": 0.010356731875719217
+        },
+        "FTP-Patator": {
+            "training_rows": 5625,
+            "correct_validation_rows": 1274,
+            "threshold": 5.202378989175425,
+            "validation_fpr": 0.01020408163265306
+        },
+        "PortScan": {
+            "training_rows": 21071,
+            "correct_validation_rows": 4521,
+            "threshold": 12.917331070975145,
+            "validation_fpr": 0.0101747401017474
+        },
+        "SSH-Patator": {
+            "training_rows": 3968,
+            "correct_validation_rows": 1039,
+            "threshold": 6.036181701274615,
+            "validation_fpr": 0.010587102983638113
+        }
+    },
+    "unsupported_classes": [
+        "Heartbleed",
+        "Infiltration"
+    ]
+}

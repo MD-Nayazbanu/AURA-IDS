@@ -1,0 +1,995 @@
+{
+    "bot_rows": 1966,
+    "benign_test_rows": 15418,
+    "benign_validation_rows": 14620,
+    "bot_classifier_predictions": {
+        "BENIGN": 1966
+    },
+    "bot_benign_probability": {
+        "count": 1966,
+        "mean": 0.9914165498670373,
+        "std": 0.014646592104703034,
+        "median": 0.9999976157628211,
+        "q25": 0.9831288627544724,
+        "q75": 0.9999999692301104,
+        "minimum": 0.9651498152548975,
+        "maximum": 0.9999999990681656
+    },
+    "benign_test_benign_probability": {
+        "count": 15418,
+        "mean": 0.9997814282349117,
+        "std": 0.01399725311252317,
+        "median": 0.9999999959937049,
+        "q25": 0.9999999857773367,
+        "q75": 0.9999999979796292,
+        "minimum": 2.099942691620905e-06,
+        "maximum": 0.9999999999014186
+    },
+    "benign_threshold": 13.976142255140186,
+    "bot_mahalanobis_distance": {
+        "count": 1966,
+        "mean": 2.83276214962225,
+        "std": 5.7408906181015675,
+        "median": 1.5671384824630716,
+        "q25": 1.5241860119372657,
+        "q75": 2.440250948204444,
+        "minimum": 1.2648915577645155,
+        "maximum": 56.85847442789455
+    },
+    "benign_test_mahalanobis_distance": {
+        "count": 15418,
+        "mean": 2.6604347940737223,
+        "std": 2.8196087220963415,
+        "median": 1.75715003217084,
+        "q25": 1.3166622719118197,
+        "q75": 2.7366359432207847,
+        "minimum": 0.8037197404190854,
+        "maximum": 86.31363815598316
+    },
+    "benign_validation_mahalanobis_distance": {
+        "count": 14620,
+        "mean": 2.6655799693527147,
+        "std": 3.510491486295553,
+        "median": 1.7558151020897304,
+        "q25": 1.307934542098325,
+        "q75": 2.7366719848003527,
+        "minimum": 1.1109315209028048,
+        "maximum": 287.77254573012704
+    },
+    "bot_flagged": 49,
+    "benign_test_flagged": 129,
+    "feature_comparison": [
+        {
+            "feature": "Init_Win_bytes_forward",
+            "bot_median": 8192.0,
+            "benign_median": -1.0,
+            "median_difference": 8193.0,
+            "standardized_difference": 0.9724560665901436,
+            "absolute_separation": 0.9724560665901436
+        },
+        {
+            "feature": "Bwd Packet Length Min",
+            "bot_median": 6.0,
+            "benign_median": 47.0,
+            "median_difference": -41.0,
+            "standardized_difference": -0.7324834239793603,
+            "absolute_separation": 0.7324834239793603
+        },
+        {
+            "feature": "Bwd Packet Length Mean",
+            "bot_median": 6.0,
+            "benign_median": 75.0,
+            "median_difference": -69.0,
+            "standardized_difference": -0.41543065188861594,
+            "absolute_separation": 0.41543065188861594
+        },
+        {
+            "feature": "Avg Bwd Segment Size",
+            "bot_median": 6.0,
+            "benign_median": 75.0,
+            "median_difference": -69.0,
+            "standardized_difference": -0.41543065188818945,
+            "absolute_separation": 0.41543065188818945
+        },
+        {
+            "feature": "Destination Port",
+            "bot_median": 8080.0,
+            "benign_median": 53.0,
+            "median_difference": 8027.0,
+            "standardized_difference": 0.41262125821116935,
+            "absolute_separation": 0.41262125821116935
+        },
+        {
+            "feature": "Average Packet Size",
+            "bot_median": 9.0,
+            "benign_median": 69.70833333499999,
+            "median_difference": -60.70833333499999,
+            "standardized_difference": -0.3185940038683248,
+            "absolute_separation": 0.3185940038683248
+        },
+        {
+            "feature": "Packet Length Mean",
+            "bot_median": 6.0,
+            "benign_median": 55.4,
+            "median_difference": -49.4,
+            "standardized_difference": -0.267052554794143,
+            "absolute_separation": 0.267052554794143
+        },
+        {
+            "feature": "Avg Fwd Segment Size",
+            "bot_median": 6.0,
+            "benign_median": 35.0,
+            "median_difference": -29.0,
+            "standardized_difference": -0.0656659635832783,
+            "absolute_separation": 0.0656659635832783
+        },
+        {
+            "feature": "Fwd Packet Length Mean",
+            "bot_median": 6.0,
+            "benign_median": 35.0,
+            "median_difference": -29.0,
+            "standardized_difference": -0.0656659635832783,
+            "absolute_separation": 0.0656659635832783
+        },
+        {
+            "feature": "Packet Length Std",
+            "bot_median": 3.207134903,
+            "benign_median": 23.00434742,
+            "median_difference": -19.797212517,
+            "standardized_difference": -0.056557183466512936,
+            "absolute_separation": 0.056557183466512936
+        },
+        {
+            "feature": "Max Packet Length",
+            "bot_median": 6.0,
+            "benign_median": 81.0,
+            "median_difference": -75.0,
+            "standardized_difference": -0.0436632675284173,
+            "absolute_separation": 0.0436632675284173
+        },
+        {
+            "feature": "Init_Win_bytes_backward",
+            "bot_median": 237.0,
+            "benign_median": -1.0,
+            "median_difference": 238.0,
+            "standardized_difference": 0.034120007217253855,
+            "absolute_separation": 0.034120007217253855
+        },
+        {
+            "feature": "Fwd Header Length",
+            "bot_median": 92.0,
+            "benign_median": 60.0,
+            "median_difference": 32.0,
+            "standardized_difference": 0.025076624543060415,
+            "absolute_separation": 0.025076624543060415
+        },
+        {
+            "feature": "Fwd Packet Length Max",
+            "bot_median": 6.0,
+            "benign_median": 36.0,
+            "median_difference": -30.0,
+            "standardized_difference": -0.018028439954154245,
+            "absolute_separation": 0.018028439954154245
+        },
+        {
+            "feature": "Bwd Header Length",
+            "bot_median": 60.0,
+            "benign_median": 40.0,
+            "median_difference": 20.0,
+            "standardized_difference": 0.014883629584782322,
+            "absolute_separation": 0.014883629584782322
+        },
+        {
+            "feature": "Flow IAT Std",
+            "bot_median": 27153.060835,
+            "benign_median": 96.56086164,
+            "median_difference": 27056.49997336,
+            "standardized_difference": 0.00805866540275807,
+            "absolute_separation": 0.00805866540275807
+        },
+        {
+            "feature": "Fwd IAT Max",
+            "bot_median": 69858.0,
+            "benign_median": 3.0,
+            "median_difference": 69855.0,
+            "standardized_difference": 0.007833181247313525,
+            "absolute_separation": 0.007833181247313525
+        },
+        {
+            "feature": "Flow IAT Max",
+            "bot_median": 68387.0,
+            "benign_median": 15302.5,
+            "median_difference": 53084.5,
+            "standardized_difference": 0.0059594930564048935,
+            "absolute_separation": 0.0059594930564048935
+        },
+        {
+            "feature": "Fwd IAT Mean",
+            "bot_median": 22864.83333,
+            "benign_median": 3.0,
+            "median_difference": 22861.83333,
+            "standardized_difference": 0.00462689621370523,
+            "absolute_separation": 0.00462689621370523
+        },
+        {
+            "feature": "Subflow Fwd Bytes",
+            "bot_median": 6.0,
+            "benign_median": 66.0,
+            "median_difference": -60.0,
+            "standardized_difference": -0.00445170860670103,
+            "absolute_separation": 0.00445170860670103
+        },
+        {
+            "feature": "Total Length of Fwd Packets",
+            "bot_median": 6.0,
+            "benign_median": 66.0,
+            "median_difference": -60.0,
+            "standardized_difference": -0.00445170860670103,
+            "absolute_separation": 0.00445170860670103
+        },
+        {
+            "feature": "Fwd IAT Total",
+            "bot_median": 70755.5,
+            "benign_median": 3.0,
+            "median_difference": 70752.5,
+            "standardized_difference": 0.0039593882665646665,
+            "absolute_separation": 0.0039593882665646665
+        },
+        {
+            "feature": "Flow Duration",
+            "bot_median": 70755.5,
+            "benign_median": 15872.0,
+            "median_difference": 54883.5,
+            "standardized_difference": 0.0030536784282717234,
+            "absolute_separation": 0.0030536784282717234
+        },
+        {
+            "feature": "Flow IAT Mean",
+            "bot_median": 11460.833335,
+            "benign_median": 5183.0227275,
+            "median_difference": 6277.8106075,
+            "standardized_difference": 0.002965539885960041,
+            "absolute_separation": 0.002965539885960041
+        },
+        {
+            "feature": "Subflow Bwd Bytes",
+            "bot_median": 18.0,
+            "benign_median": 136.0,
+            "median_difference": -118.0,
+            "standardized_difference": -0.0008086558922503202,
+            "absolute_separation": 0.0008086558922503202
+        },
+        {
+            "feature": "Total Length of Bwd Packets",
+            "bot_median": 18.0,
+            "benign_median": 136.0,
+            "median_difference": -118.0,
+            "standardized_difference": -0.0008075178839365884,
+            "absolute_separation": 0.0008075178839365884
+        },
+        {
+            "feature": "Flow IAT Min",
+            "bot_median": 47.0,
+            "benign_median": 3.0,
+            "median_difference": 44.0,
+            "standardized_difference": 3.514051703542239e-05,
+            "absolute_separation": 3.514051703542239e-05
+        },
+        {
+            "feature": "Bwd Packets/s",
+            "bot_median": 43.260079745,
+            "benign_median": 42.379167945000006,
+            "median_difference": 0.8809117999999927,
+            "standardized_difference": 1.4231177120731725e-05,
+            "absolute_separation": 1.4231177120731725e-05
+        },
+        {
+            "feature": "Fwd IAT Min",
+            "bot_median": 30.0,
+            "benign_median": 3.0,
+            "median_difference": 27.0,
+            "standardized_difference": 5.7681725235924365e-06,
+            "absolute_separation": 5.7681725235924365e-06
+        },
+        {
+            "feature": "min_seg_size_forward",
+            "bot_median": 20.0,
+            "benign_median": 20.0,
+            "median_difference": 0.0,
+            "standardized_difference": 0.0,
+            "absolute_separation": 0.0
+        }
+    ],
+    "feature_distributions": [
+        {
+            "feature": "Destination Port",
+            "bot": {
+                "count": 1966,
+                "mean": 17783.99084435402,
+                "std": 19176.26826434703,
+                "median": 8080.0,
+                "q25": 8080.0,
+                "q75": 8080.0,
+                "minimum": 1841.0,
+                "maximum": 53938.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 9748.92048255286,
+                "std": 19727.181875463128,
+                "median": 53.0,
+                "q25": 53.0,
+                "q75": 443.0,
+                "minimum": 0.0,
+                "maximum": 65414.0
+            }
+        },
+        {
+            "feature": "Init_Win_bytes_forward",
+            "bot": {
+                "count": 1966,
+                "mean": 5364.838250254324,
+                "std": 3987.8275556642293,
+                "median": 8192.0,
+                "q25": 237.0,
+                "q75": 8192.0,
+                "minimum": 237.0,
+                "maximum": 29200.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 4310.868660007784,
+                "std": 11227.6657789825,
+                "median": -1.0,
+                "q25": -1.0,
+                "q75": 391.0,
+                "minimum": -1.0,
+                "maximum": 65535.0
+            }
+        },
+        {
+            "feature": "Init_Win_bytes_backward",
+            "bot": {
+                "count": 1966,
+                "mean": 1053.1566632756867,
+                "std": 3611.9177217316787,
+                "median": 237.0,
+                "q25": 110.0,
+                "q75": 256.0,
+                "minimum": 0.0,
+                "maximum": 16393.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 2170.728304579063,
+                "std": 9179.645397445092,
+                "median": -1.0,
+                "q25": -1.0,
+                "q75": 150.75,
+                "minimum": -1.0,
+                "maximum": 65535.0
+            }
+        },
+        {
+            "feature": "Flow IAT Mean",
+            "bot": {
+                "count": 1966,
+                "mean": 59374.35528576206,
+                "std": 135813.61342531262,
+                "median": 11460.833335,
+                "q25": 47.25,
+                "q75": 171127.541675,
+                "minimum": 0.0,
+                "maximum": 3541331.765
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 557927.6716089699,
+                "std": 2990694.7327102437,
+                "median": 5183.0227275,
+                "q25": 59.0,
+                "q75": 40103.75,
+                "minimum": 0.0,
+                "maximum": 119000000.0
+            }
+        },
+        {
+            "feature": "min_seg_size_forward",
+            "bot": {
+                "count": 1966,
+                "mean": 22.01831129196338,
+                "std": 3.4886344159634755,
+                "median": 20.0,
+                "q25": 20.0,
+                "q75": 28.0,
+                "minimum": 20.0,
+                "maximum": 32.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 26.171228434297575,
+                "std": 6.487302409310158,
+                "median": 20.0,
+                "q25": 20.0,
+                "q75": 32.0,
+                "minimum": 0.0,
+                "maximum": 52.0
+            }
+        },
+        {
+            "feature": "Total Length of Bwd Packets",
+            "bot": {
+                "count": 1966,
+                "mean": 63.8001017293998,
+                "std": 81.54766450958782,
+                "median": 18.0,
+                "q25": 6.0,
+                "q75": 134.0,
+                "minimum": 0.0,
+                "maximum": 626.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 5694.19029705539,
+                "std": 206654.47872656753,
+                "median": 136.0,
+                "q25": 6.0,
+                "q75": 272.0,
+                "minimum": 0.0,
+                "maximum": 20200000.0
+            }
+        },
+        {
+            "feature": "Fwd Packet Length Mean",
+            "bot": {
+                "count": 1966,
+                "mean": 113.27554156840286,
+                "std": 605.1925258462593,
+                "median": 6.0,
+                "q25": 1.5,
+                "q75": 51.75,
+                "minimum": 0.0,
+                "maximum": 5940.857143
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 52.98524811037015,
+                "std": 154.31953826034913,
+                "median": 35.0,
+                "q25": 6.0,
+                "q75": 46.0,
+                "minimum": 0.0,
+                "maximum": 2336.0
+            }
+        },
+        {
+            "feature": "Fwd Header Length",
+            "bot": {
+                "count": 1966,
+                "mean": 76.48016276703967,
+                "std": 83.71096280152102,
+                "median": 92.0,
+                "q25": 20.0,
+                "q75": 92.0,
+                "minimum": 20.0,
+                "maximum": 792.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 141.33791672071604,
+                "std": 1802.7195517957405,
+                "median": 60.0,
+                "q25": 40.0,
+                "q75": 64.0,
+                "minimum": 0.0,
+                "maximum": 179880.0
+            }
+        },
+        {
+            "feature": "Fwd IAT Min",
+            "bot": {
+                "count": 1966,
+                "mean": 125579.93845371313,
+                "std": 217946.67245433075,
+                "median": 30.0,
+                "q25": 0.0,
+                "q75": 905.0,
+                "minimum": 0.0,
+                "maximum": 529012.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 612416.6419120509,
+                "std": 6616144.937450177,
+                "median": 3.0,
+                "q25": 1.0,
+                "q75": 46.0,
+                "minimum": 0.0,
+                "maximum": 120000000.0
+            }
+        },
+        {
+            "feature": "Average Packet Size",
+            "bot": {
+                "count": 1966,
+                "mean": 55.261184740320445,
+                "std": 212.81460705111428,
+                "median": 9.0,
+                "q25": 4.5,
+                "q75": 48.71428571,
+                "minimum": 0.0,
+                "maximum": 1813.269565
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 102.77791097602498,
+                "std": 165.31526338989414,
+                "median": 69.70833333499999,
+                "q25": 9.0,
+                "q75": 108.5,
+                "minimum": 0.0,
+                "maximum": 2389.636364
+            }
+        },
+        {
+            "feature": "Flow IAT Max",
+            "bot": {
+                "count": 1966,
+                "mean": 172664.9582909461,
+                "std": 378390.95963972306,
+                "median": 68387.0,
+                "q25": 47.25,
+                "q75": 496945.5,
+                "minimum": 0.0,
+                "maximum": 10200000.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 3109625.2279802826,
+                "std": 12591497.91185749,
+                "median": 15302.5,
+                "q25": 122.0,
+                "q75": 83878.5,
+                "minimum": 0.0,
+                "maximum": 120000000.0
+            }
+        },
+        {
+            "feature": "Bwd Packet Length Mean",
+            "bot": {
+                "count": 1966,
+                "mean": 19.357369438637335,
+                "std": 18.058251749000537,
+                "median": 6.0,
+                "q25": 6.0,
+                "q75": 44.66666667,
+                "minimum": 0.0,
+                "maximum": 44.66666667
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 132.13094925466234,
+                "std": 234.19537081974852,
+                "median": 75.0,
+                "q25": 6.0,
+                "q75": 134.0,
+                "minimum": 0.0,
+                "maximum": 2573.824818
+            }
+        },
+        {
+            "feature": "Fwd Packet Length Max",
+            "bot": {
+                "count": 1966,
+                "mean": 405.19633774160735,
+                "std": 2281.5744550649447,
+                "median": 6.0,
+                "q25": 1.5,
+                "q75": 195.0,
+                "minimum": 0.0,
+                "maximum": 23360.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 158.80613568556234,
+                "std": 576.5930569728564,
+                "median": 36.0,
+                "q25": 6.0,
+                "q75": 48.0,
+                "minimum": 0.0,
+                "maximum": 11595.0
+            }
+        },
+        {
+            "feature": "Fwd IAT Total",
+            "bot": {
+                "count": 1966,
+                "mean": 345903.89064089523,
+                "std": 1826544.655826939,
+                "median": 70755.5,
+                "q25": 0.0,
+                "q75": 884850.25,
+                "minimum": 0.0,
+                "maximum": 60500000.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 7469304.794655598,
+                "std": 25205269.507687707,
+                "median": 3.0,
+                "q25": 1.0,
+                "q75": 2499.0,
+                "minimum": 0.0,
+                "maximum": 120000000.0
+            }
+        },
+        {
+            "feature": "Subflow Bwd Bytes",
+            "bot": {
+                "count": 1966,
+                "mean": 63.8001017293998,
+                "std": 81.54766450958782,
+                "median": 18.0,
+                "q25": 6.0,
+                "q75": 134.0,
+                "minimum": 0.0,
+                "maximum": 626.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 5690.7464651705795,
+                "std": 206363.65718707122,
+                "median": 136.0,
+                "q25": 6.0,
+                "q75": 272.0,
+                "minimum": 0.0,
+                "maximum": 20172901.0
+            }
+        },
+        {
+            "feature": "Bwd Packets/s",
+            "bot": {
+                "count": 1966,
+                "mean": 23301.730045793924,
+                "std": 75934.6267585291,
+                "median": 43.260079745,
+                "q25": 3.0201762885,
+                "q75": 20833.33333,
+                "minimum": 0.0,
+                "maximum": 1000000.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 8090.7396782223295,
+                "std": 43556.70036131844,
+                "median": 42.379167945000006,
+                "q25": 1.3001175355,
+                "q75": 10050.25126,
+                "minimum": 0.0,
+                "maximum": 2000000.0
+            }
+        },
+        {
+            "feature": "Total Length of Fwd Packets",
+            "bot": {
+                "count": 1966,
+                "mean": 2645.4486266531026,
+                "std": 18400.779312667302,
+                "median": 6.0,
+                "q25": 1.5,
+                "q75": 207.0,
+                "minimum": 0.0,
+                "maximum": 207930.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 493.47120249059543,
+                "std": 4972.195820400841,
+                "median": 66.0,
+                "q25": 12.0,
+                "q75": 94.0,
+                "minimum": 0.0,
+                "maximum": 430492.0
+            }
+        },
+        {
+            "feature": "Bwd Packet Length Min",
+            "bot": {
+                "count": 1966,
+                "mean": 3.7416073245167856,
+                "std": 2.9068915659554717,
+                "median": 6.0,
+                "q25": 0.0,
+                "q75": 6.0,
+                "minimum": 0.0,
+                "maximum": 6.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 59.781359449993516,
+                "std": 79.10574585506842,
+                "median": 47.0,
+                "q25": 0.0,
+                "q75": 102.0,
+                "minimum": 0.0,
+                "maximum": 1442.0
+            }
+        },
+        {
+            "feature": "Packet Length Mean",
+            "bot": {
+                "count": 1966,
+                "mean": 51.260683970335705,
+                "std": 210.0685764918549,
+                "median": 6.0,
+                "q25": 3.42857142825,
+                "q75": 42.625,
+                "minimum": 0.0,
+                "maximum": 1797.637931
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 88.74724779106009,
+                "std": 155.910575060696,
+                "median": 55.4,
+                "q25": 6.0,
+                "q75": 82.8,
+                "minimum": 0.0,
+                "maximum": 2190.5
+            }
+        },
+        {
+            "feature": "Flow Duration",
+            "bot": {
+                "count": 1966,
+                "mean": 350942.67141403863,
+                "std": 1968324.2274099856,
+                "median": 70755.5,
+                "q25": 47.25,
+                "q75": 885443.5,
+                "minimum": 0.0,
+                "maximum": 61003896.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 7662454.886626022,
+                "std": 25341211.106339827,
+                "median": 15872.0,
+                "q25": 155.0,
+                "q75": 95130.5,
+                "minimum": 0.0,
+                "maximum": 119990636.0
+            }
+        },
+        {
+            "feature": "Bwd Header Length",
+            "bot": {
+                "count": 1966,
+                "mean": 71.50559511698881,
+                "std": 154.74511487950457,
+                "median": 60.0,
+                "q25": 20.0,
+                "q75": 72.0,
+                "minimum": 20.0,
+                "maximum": 1712.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 139.98780645998184,
+                "std": 1894.0502639154372,
+                "median": 40.0,
+                "q25": 20.0,
+                "q75": 64.0,
+                "minimum": 0.0,
+                "maximum": 173192.0
+            }
+        },
+        {
+            "feature": "Avg Fwd Segment Size",
+            "bot": {
+                "count": 1966,
+                "mean": 113.27554156840286,
+                "std": 605.1925258462593,
+                "median": 6.0,
+                "q25": 1.5,
+                "q75": 51.75,
+                "minimum": 0.0,
+                "maximum": 5940.857143
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 52.98524811037015,
+                "std": 154.31953826034913,
+                "median": 35.0,
+                "q25": 6.0,
+                "q75": 46.0,
+                "minimum": 0.0,
+                "maximum": 2336.0
+            }
+        },
+        {
+            "feature": "Fwd IAT Mean",
+            "bot": {
+                "count": 1966,
+                "mean": 143635.25225575126,
+                "std": 295845.53132478055,
+                "median": 22864.83333,
+                "q25": 0.0,
+                "q75": 412619.333325,
+                "minimum": 0.0,
+                "maximum": 6721470.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 1175764.83553514,
+                "std": 6981467.329742269,
+                "median": 3.0,
+                "q25": 1.0,
+                "q75": 1345.35937525,
+                "minimum": 0.0,
+                "maximum": 120000000.0
+            }
+        },
+        {
+            "feature": "Avg Bwd Segment Size",
+            "bot": {
+                "count": 1966,
+                "mean": 19.357369438637335,
+                "std": 18.058251749000537,
+                "median": 6.0,
+                "q25": 6.0,
+                "q75": 44.66666667,
+                "minimum": 0.0,
+                "maximum": 44.66666667
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 132.1309492547272,
+                "std": 234.19537081999036,
+                "median": 75.0,
+                "q25": 6.0,
+                "q75": 134.0,
+                "minimum": 0.0,
+                "maximum": 2573.824818
+            }
+        },
+        {
+            "feature": "Max Packet Length",
+            "bot": {
+                "count": 1966,
+                "mean": 406.69175991861647,
+                "std": 2281.31033642323,
+                "median": 6.0,
+                "q25": 6.0,
+                "q75": 195.0,
+                "minimum": 0.0,
+                "maximum": 23360.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 350.11707095602543,
+                "std": 834.5942906721212,
+                "median": 81.0,
+                "q25": 6.0,
+                "q75": 157.0,
+                "minimum": 0.0,
+                "maximum": 11595.0
+            }
+        },
+        {
+            "feature": "Flow IAT Std",
+            "bot": {
+                "count": 1966,
+                "mean": 87225.8275030234,
+                "std": 189381.6190761482,
+                "median": 27153.060835,
+                "q25": 0.0,
+                "q75": 267500.96625,
+                "minimum": 0.0,
+                "maximum": 4901981.331
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 1075328.7764262082,
+                "std": 4744361.423102652,
+                "median": 96.56086164,
+                "q25": 0.0,
+                "q75": 31691.88654,
+                "minimum": 0.0,
+                "maximum": 69200000.0
+            }
+        },
+        {
+            "feature": "Subflow Fwd Bytes",
+            "bot": {
+                "count": 1966,
+                "mean": 2645.4486266531026,
+                "std": 18400.779312667302,
+                "median": 6.0,
+                "q25": 1.5,
+                "q75": 207.0,
+                "minimum": 0.0,
+                "maximum": 207930.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 493.47120249059543,
+                "std": 4972.195820400841,
+                "median": 66.0,
+                "q25": 12.0,
+                "q75": 94.0,
+                "minimum": 0.0,
+                "maximum": 430492.0
+            }
+        },
+        {
+            "feature": "Flow IAT Min",
+            "bot": {
+                "count": 1966,
+                "mean": 199.24872838250255,
+                "std": 1742.6854435390803,
+                "median": 47.0,
+                "q25": 23.0,
+                "q75": 273.0,
+                "minimum": 0.0,
+                "maximum": 57891.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 58020.29355299001,
+                "std": 1770758.4253155687,
+                "median": 3.0,
+                "q25": 3.0,
+                "q75": 52.0,
+                "minimum": -12.0,
+                "maximum": 119000000.0
+            }
+        },
+        {
+            "feature": "Fwd IAT Max",
+            "bot": {
+                "count": 1966,
+                "mean": 173383.42777212613,
+                "std": 379741.8410326433,
+                "median": 69858.0,
+                "q25": 0.0,
+                "q75": 497496.5,
+                "minimum": 0.0,
+                "maximum": 10200000.0
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 3024806.8190426775,
+                "std": 12606001.62010102,
+                "median": 3.0,
+                "q25": 1.0,
+                "q75": 2105.0,
+                "minimum": 0.0,
+                "maximum": 120000000.0
+            }
+        },
+        {
+            "feature": "Packet Length Std",
+            "bot": {
+                "count": 1966,
+                "mean": 95.73646024682607,
+                "std": 434.57606892219934,
+                "median": 3.207134903,
+                "q25": 0.0,
+                "q75": 75.57576615,
+                "minimum": 0.0,
+                "maximum": 4708.990311
+            },
+            "benign_test": {
+                "count": 15418,
+                "mean": 106.02955175213745,
+                "std": 237.0612990555022,
+                "median": 23.00434742,
+                "q25": 0.0,
+                "q75": 60.044428,
+                "minimum": 0.0,
+                "maximum": 2988.798202
+            }
+        }
+    ]
+}

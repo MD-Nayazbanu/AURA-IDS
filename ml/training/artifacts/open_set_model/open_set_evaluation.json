@@ -1,0 +1,37 @@
+{
+    "test_rows": 37360,
+    "known_test_rows": 33214,
+    "unknown_test_rows": 4146,
+    "benign_test_rows": 15418,
+    "held_out_classes": [
+        "Bot",
+        "Web Attack - Brute Force",
+        "Web Attack - Sql Injection",
+        "Web Attack - XSS"
+    ],
+    "isolation_forest": {
+        "precision": 0.5019157088122606,
+        "recall": 0.031596719729860105,
+        "f1": 0.05945087361016565,
+        "benign_fpr": 0.008431703204047217
+    },
+    "mahalanobis": {
+        "precision": 0.2752808988764045,
+        "recall": 0.011818620356970575,
+        "f1": 0.022664199814986123,
+        "benign_fpr": 0.008366843948631469
+    },
+    "combined_detectors_or": {
+        "precision": 0.422360248447205,
+        "recall": 0.03280270139893873,
+        "f1": 0.06087735004476276,
+        "benign_fpr": 0.012063821507329096
+    },
+    "hybrid_unknown_recall": 0.03280270139893873,
+    "hybrid_benign_false_positive_rate": 0.01225839927357634,
+    "hybrid_outcome_counts": {
+        "NORMAL": 17406,
+        "KNOWN_ATTACK": 19632,
+        "UNKNOWN_ATTACK": 322
+    }
+}

@@ -1,0 +1,78 @@
+{
+    "test_rows": 37360,
+    "unknown_rows": 4146,
+    "benign_rows": 15418,
+    "known_attack_rows": 17796,
+    "known_classifier_accuracy": 0.9987075747358957,
+    "supported_predictions": 37352,
+    "unsupported_predictions": 8,
+    "system_unknown_precision": 0.2752808988764045,
+    "system_unknown_recall": 0.011818620356970575,
+    "system_unknown_f1": 0.022664199814986127,
+    "benign_false_positive_rate": 0.008561421714878713,
+    "known_attack_unknown_rate": 0.0,
+    "known_attack_miss_rate": 0.0002809620139357159,
+    "true_unknown_detected": 49,
+    "missed_unknown": 4097,
+    "false_unknown_benign": 129,
+    "false_unknown_known": 0,
+    "hybrid_outcome_counts": {
+        "NORMAL": 17550,
+        "KNOWN_ATTACK": 19632,
+        "UNKNOWN_ATTACK": 178
+    },
+    "per_unknown_class": {
+        "Bot": {
+            "total": 1966,
+            "normal": 1917,
+            "known_attack": 0,
+            "unknown_attack": 49,
+            "unknown_recall": 0.024923702950152594
+        },
+        "Web Attack - Brute Force": {
+            "total": 1507,
+            "normal": 274,
+            "known_attack": 1233,
+            "unknown_attack": 0,
+            "unknown_recall": 0.0
+        },
+        "Web Attack - Sql Injection": {
+            "total": 21,
+            "normal": 13,
+            "known_attack": 8,
+            "unknown_attack": 0,
+            "unknown_recall": 0.0
+        },
+        "Web Attack - XSS": {
+            "total": 652,
+            "normal": 55,
+            "known_attack": 597,
+            "unknown_attack": 0,
+            "unknown_recall": 0.0
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "NORMAL",
+            "KNOWN_ATTACK",
+            "UNKNOWN_ATTACK"
+        ],
+        "matrix": [
+            [
+                15286,
+                3,
+                129
+            ],
+            [
+                5,
+                17791,
+                0
+            ],
+            [
+                2259,
+                1838,
+                49
+            ]
+        ]
+    }
+}

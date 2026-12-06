@@ -1,0 +1,97 @@
+{
+    "test_rows": 37360,
+    "unknown_rows": 4146,
+    "benign_rows": 15418,
+    "known_attack_rows": 17796,
+    "supported_predictions": 37352,
+    "unsupported_predictions": 8,
+    "novelty_flags": 1598,
+    "policies": {
+        "conservative": {
+            "unknown_detected": 49,
+            "unknown_missed": 4097,
+            "unknown_predictions": 178,
+            "false_unknown_benign": 129,
+            "false_unknown_known": 0,
+            "unknown_precision": 0.2752808988764045,
+            "unknown_recall": 0.011818620356970575,
+            "unknown_f1": 0.022664199814986127,
+            "benign_fpr": 0.008366843948631469,
+            "known_attack_unknown_rate": 0.0,
+            "per_unknown_class": {
+                "Bot": {
+                    "total": 1966,
+                    "detected": 49,
+                    "missed": 1917,
+                    "recall": 0.024923702950152594
+                },
+                "Web Attack - Brute Force": {
+                    "total": 1507,
+                    "detected": 0,
+                    "missed": 1507,
+                    "recall": 0.0
+                },
+                "Web Attack - Sql Injection": {
+                    "total": 21,
+                    "detected": 0,
+                    "missed": 21,
+                    "recall": 0.0
+                },
+                "Web Attack - XSS": {
+                    "total": 652,
+                    "detected": 0,
+                    "missed": 652,
+                    "recall": 0.0
+                }
+            },
+            "outcome_counts": {
+                "NORMAL": 17550,
+                "KNOWN_ATTACK": 19632,
+                "UNKNOWN_ATTACK": 178
+            }
+        },
+        "novelty_override": {
+            "unknown_detected": 1276,
+            "unknown_missed": 2870,
+            "unknown_predictions": 1598,
+            "false_unknown_benign": 129,
+            "false_unknown_known": 193,
+            "unknown_precision": 0.7984981226533167,
+            "unknown_recall": 0.3077665219488664,
+            "unknown_f1": 0.4442896935933147,
+            "benign_fpr": 0.008366843948631469,
+            "known_attack_unknown_rate": 0.010845133737918634,
+            "per_unknown_class": {
+                "Bot": {
+                    "total": 1966,
+                    "detected": 49,
+                    "missed": 1917,
+                    "recall": 0.024923702950152594
+                },
+                "Web Attack - Brute Force": {
+                    "total": 1507,
+                    "detected": 823,
+                    "missed": 684,
+                    "recall": 0.5461181154611812
+                },
+                "Web Attack - Sql Injection": {
+                    "total": 21,
+                    "detected": 0,
+                    "missed": 21,
+                    "recall": 0.0
+                },
+                "Web Attack - XSS": {
+                    "total": 652,
+                    "detected": 404,
+                    "missed": 248,
+                    "recall": 0.6196319018404908
+                }
+            },
+            "outcome_counts": {
+                "NORMAL": 17550,
+                "KNOWN_ATTACK": 18212,
+                "UNKNOWN_ATTACK": 1598
+            }
+        }
+    }
+}

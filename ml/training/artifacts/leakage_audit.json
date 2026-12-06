@@ -1,0 +1,7 @@
+{
+  "train_validation_overlaps": 0,
+  "train_test_overlaps": 0,
+  "validation_test_overlaps": 0,
+  "conflicting_feature_groups_before_split": 3,
+  "conflicting_rows_before_split": 6
+}
