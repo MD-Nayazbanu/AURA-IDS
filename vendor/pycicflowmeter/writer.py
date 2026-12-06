@@ -43,6 +43,7 @@ CICFLOWMETER_HEADER: tuple = (
 # from the flow key by FlowCsvWriter._identity).
 KEY_ALIASES: dict = {
     # Plural/singular and fwd/bwd spelling drift
+    "Destination Port": "Dst Port",
     "Total Fwd Packets": "Total Fwd Packet",
     "Total Backward Packets": "Total Bwd packets",
     "Total Length of Fwd Packets": "Total Length of Fwd Packet",

@@ -1,9 +1,12 @@
 
 import re
-from collections import Counter
+import time
+from collections import Counter, deque
+from pathlib import Path
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, create_model
 
 from ml.inference import predict_flows, selected_features
@@ -15,9 +18,17 @@ app = FastAPI(
     version="1.0.0"
 )
 
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+# Dashboard event storage
+recent_predictions = deque(maxlen=100)
+recent_attacks = deque(maxlen=100)
+prediction_totals = Counter()
+total_flows_processed = 0
+last_event_time = None
+
 
 # Create a documented input model using the exact training feature names.
-# Python-safe field names are mapped to the original CICIDS feature names.
 flow_fields = {}
 
 for feature in selected_features:
@@ -63,13 +74,32 @@ class PredictionResponse(BaseModel):
     predictions: list[PredictionItem]
 
 
+class EventRequest(BaseModel):
+    predictions: list[PredictionItem]
+    flow_keys: list[str]
+
+
 @app.get("/")
 def home():
     return {
         "project": "AURA-IDS",
         "message": "AURA-IDS backend is running!",
-        "status": "active"
+        "status": "active",
+        "dashboard": "/dashboard"
     }
+
+
+@app.get("/dashboard")
+def dashboard():
+    dashboard_file = STATIC_DIR / "index.html"
+
+    if not dashboard_file.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="Dashboard file not found"
+        )
+
+    return FileResponse(dashboard_file)
 
 
 @app.get("/health")
@@ -115,4 +145,63 @@ def predict(request: PredictionRequest):
             }
             for index, result in enumerate(results)
         ]
+    }
+
+
+@app.post("/events")
+def receive_events(request: EventRequest):
+    global total_flows_processed, last_event_time
+
+    if len(request.predictions) != len(request.flow_keys):
+        raise HTTPException(
+            status_code=422,
+            detail="Predictions and flow keys must have matching lengths"
+        )
+
+    for prediction, flow_key in zip(
+        request.predictions,
+        request.flow_keys
+    ):
+        item = {
+            "flow_key": flow_key,
+            **prediction.model_dump()
+        }
+
+        recent_predictions.appendleft(item)
+        if prediction.predicted_class != "BENIGN":
+            recent_attacks.appendleft(item)
+        prediction_totals[prediction.predicted_class] += 1
+        total_flows_processed += 1
+
+    last_event_time = time.time()
+
+    return {
+        "status": "received",
+        "received": len(request.predictions)
+    }
+
+
+@app.get("/events")
+def get_events():
+    benign_count = prediction_totals.get("BENIGN", 0)
+
+    attack_count = sum(
+        count
+        for label, count in prediction_totals.items()
+        if label != "BENIGN"
+    )
+
+    monitoring_active = (
+        last_event_time is not None
+        and time.time() - last_event_time < 15
+    )
+
+    return {
+        "total_flows": total_flows_processed,
+        "benign_count": benign_count,
+        "attack_count": attack_count,
+        "monitoring_active": monitoring_active,
+        "recent_predictions": list(recent_predictions),
+        "recent_attacks": list(recent_attacks),
+        "prediction_counts": dict(prediction_totals)
     }
