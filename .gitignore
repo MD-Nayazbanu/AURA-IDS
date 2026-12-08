@@ -17,6 +17,12 @@ __pycache__/
 data/raw/
 data/processed/
 data/imputed/
+ml/training/artifacts/train.csv
+ml/training/artifacts/test.csv
+ml/training/artifacts/validation.csv
+ml/training/artifacts/source_heldout/train.csv
+ml/training/artifacts/source_heldout/test.csv
+ml/training/artifacts/source_heldout/validation.csv
 
 # Network captures and generated flow data
 sensor/captures/

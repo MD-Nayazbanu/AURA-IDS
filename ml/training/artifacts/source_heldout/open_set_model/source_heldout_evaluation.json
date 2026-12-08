@@ -1,0 +1,174 @@
+{
+    "experiment": "source_file_held_out_open_set",
+    "test_rows": 104141,
+    "unknown_rows": 4146,
+    "benign_rows": 99995,
+    "known_attack_rows": 0,
+    "known_attack_test_metrics": null,
+    "supported_predictions": 104141,
+    "unsupported_predictions": 0,
+    "novelty_flags": 2564,
+    "classifier_prediction_distribution": {
+        "unknown_samples": {
+            "BENIGN": 2281,
+            "DoS slowloris": 1288,
+            "DoS Slowhttptest": 413,
+            "PortScan": 130,
+            "DoS Hulk": 18,
+            "FTP-Patator": 8,
+            "DoS GoldenEye": 8
+        },
+        "benign_samples": {
+            "BENIGN": 99955,
+            "DoS Hulk": 15,
+            "FTP-Patator": 10,
+            "DDoS": 4,
+            "DoS GoldenEye": 3,
+            "DoS Slowhttptest": 3,
+            "PortScan": 2,
+            "DoS slowloris": 2,
+            "SSH-Patator": 1
+        }
+    },
+    "policies": {
+        "conservative": {
+            "policy": "conservative",
+            "unknown_precision": 0.060964513193812554,
+            "unknown_recall": 0.016160154365653642,
+            "unknown_f1": 0.02554814108674928,
+            "benign_false_positive_rate": 0.01072053602680134,
+            "true_unknown_detected": 67,
+            "missed_unknown": 4079,
+            "false_unknown_benign": 1032,
+            "benign_false_alarms": 1072,
+            "unknown_output_count": 1099,
+            "outcome_counts": {
+                "NORMAL": 101137,
+                "KNOWN_ATTACK": 1905,
+                "UNKNOWN_ATTACK": 1099
+            },
+            "per_unknown_class": {
+                "Bot": {
+                    "total": 1966,
+                    "detected_unknown": 49,
+                    "missed_unknown": 1917,
+                    "unknown_recall": 0.024923702950152594
+                },
+                "Web Attack - Brute Force": {
+                    "total": 1507,
+                    "detected_unknown": 2,
+                    "missed_unknown": 1505,
+                    "unknown_recall": 0.0013271400132714001
+                },
+                "Web Attack - Sql Injection": {
+                    "total": 21,
+                    "detected_unknown": 0,
+                    "missed_unknown": 21,
+                    "unknown_recall": 0.0
+                },
+                "Web Attack - XSS": {
+                    "total": 652,
+                    "detected_unknown": 16,
+                    "missed_unknown": 636,
+                    "unknown_recall": 0.024539877300613498
+                }
+            },
+            "confusion_matrix": {
+                "labels": [
+                    "NORMAL",
+                    "KNOWN_ATTACK",
+                    "UNKNOWN_ATTACK"
+                ],
+                "matrix": [
+                    [
+                        98923,
+                        40,
+                        1032
+                    ],
+                    [
+                        0,
+                        0,
+                        0
+                    ],
+                    [
+                        2214,
+                        1865,
+                        67
+                    ]
+                ]
+            }
+        },
+        "novelty_override": {
+            "policy": "novelty_override",
+            "unknown_precision": 0.5908736349453978,
+            "unknown_recall": 0.3654124457308249,
+            "unknown_f1": 0.4515648286140089,
+            "benign_false_positive_rate": 0.01072053602680134,
+            "true_unknown_detected": 1515,
+            "missed_unknown": 2631,
+            "false_unknown_benign": 1049,
+            "benign_false_alarms": 1072,
+            "unknown_output_count": 2564,
+            "outcome_counts": {
+                "NORMAL": 101137,
+                "KNOWN_ATTACK": 440,
+                "UNKNOWN_ATTACK": 2564
+            },
+            "per_unknown_class": {
+                "Bot": {
+                    "total": 1966,
+                    "detected_unknown": 49,
+                    "missed_unknown": 1917,
+                    "unknown_recall": 0.024923702950152594
+                },
+                "Web Attack - Brute Force": {
+                    "total": 1507,
+                    "detected_unknown": 968,
+                    "missed_unknown": 539,
+                    "unknown_recall": 0.6423357664233577
+                },
+                "Web Attack - Sql Injection": {
+                    "total": 21,
+                    "detected_unknown": 0,
+                    "missed_unknown": 21,
+                    "unknown_recall": 0.0
+                },
+                "Web Attack - XSS": {
+                    "total": 652,
+                    "detected_unknown": 498,
+                    "missed_unknown": 154,
+                    "unknown_recall": 0.7638036809815951
+                }
+            },
+            "confusion_matrix": {
+                "labels": [
+                    "NORMAL",
+                    "KNOWN_ATTACK",
+                    "UNKNOWN_ATTACK"
+                ],
+                "matrix": [
+                    [
+                        98923,
+                        23,
+                        1049
+                    ],
+                    [
+                        0,
+                        0,
+                        0
+                    ],
+                    [
+                        2214,
+                        417,
+                        1515
+                    ]
+                ]
+            }
+        }
+    },
+    "test_sources": [
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv"
+    ],
+    "warning": "The test set contains no known attack samples. Known-attack test accuracy and known-attack-to-unknown rate cannot be measured in this experiment."
+}

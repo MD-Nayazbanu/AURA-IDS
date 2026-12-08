@@ -10,14 +10,21 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, create_model
 
 from ml.inference import predict_flows, selected_features
-
+from backend.app.unknown_api import router as unknown_router
+from backend.app.drift_api import router as drift_router
+from backend.app.drift_api import update_drift_state
+from backend.app.adaptive_api import router as adaptive_router
+from backend.app.evaluation_api import router as evaluation_router
 
 app = FastAPI(
     title="AURA-IDS",
     description="Adaptive, Unknown-aware and Resource-efficient Intrusion Detection System",
     version="1.0.0"
 )
-
+app.include_router(unknown_router)
+app.include_router(drift_router)
+app.include_router(adaptive_router)
+app.include_router(evaluation_router)
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 # Dashboard event storage
@@ -77,6 +84,8 @@ class PredictionResponse(BaseModel):
 class EventRequest(BaseModel):
     predictions: list[PredictionItem]
     flow_keys: list[str]
+    drift_status: dict = Field(default_factory=dict)
+    drift_alerts: list[dict] = Field(default_factory=list)
 
 
 @app.get("/")
@@ -158,6 +167,11 @@ def receive_events(request: EventRequest):
             detail="Predictions and flow keys must have matching lengths"
         )
 
+    update_drift_state(
+        request.drift_status,
+        request.drift_alerts
+    )
+
     for prediction, flow_key in zip(
         request.predictions,
         request.flow_keys
@@ -174,6 +188,7 @@ def receive_events(request: EventRequest):
         total_flows_processed += 1
 
     last_event_time = time.time()
+
 
     return {
         "status": "received",

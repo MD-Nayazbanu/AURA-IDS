@@ -20,6 +20,7 @@ from pycicflowmeter import FlowMeter
 from pycicflowmeter.writer import KEY_ALIASES
 
 from ml.inference import selected_features, train_medians
+from ml.drift.adwin_detector import PredictionDriftMonitor
 
 
 # Configuration
@@ -33,6 +34,11 @@ HTTP_TIMEOUT_SECONDS = 15
 
 flow_queue = queue.Queue()
 stop_event = threading.Event()
+# Experimental concept-drift monitoring
+drift_monitor = PredictionDriftMonitor(
+    delta=0.002,
+    clock=32
+)
 
 
 def build_model_features(vector):
@@ -102,10 +108,31 @@ def send_batch(batch):
                     f"{prediction['decision']}"
                 )
 
+            drift_alerts = []
+            # Update class-conditional drift monitoring
+            for prediction in result["predictions"]:
+                drift_result = drift_monitor.update(
+                    predicted_class=prediction["predicted_class"],
+                    confidence=prediction["confidence"]
+                )
+
+                if drift_result["drift_detected"]:
+                    drift_alerts.append(drift_result)
+                    print(
+                        "\n[DRIFT ALERT] Potential prediction "
+                        "distribution change detected!"
+                    )
+                    print(
+                        "Class:", drift_result["predicted_class"],
+                        "| Samples:", drift_result["samples_seen"],
+                        "| Drift events:", drift_result["drift_events"]
+                    )
             print("Prediction counts:", result["prediction_counts"])
             event_payload = {
                 "predictions": result["predictions"],
-                "flow_keys": [flow_key for flow_key, _ in batch]
+                "flow_keys": [flow_key for flow_key, _ in batch],
+                "drift_status": drift_monitor.get_status(),
+                "drift_alerts": drift_alerts
             }
 
             event_request = urllib.request.Request(

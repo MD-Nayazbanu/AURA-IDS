@@ -4,389 +4,328 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA-IDS | Network Protection</title>
+<title>AURA-IDS | Intelligent Network Security</title>
 <style>
 :root {
-  --bg: #f4f7fb;
-  --panel: #ffffff;
-  --text: #17243a;
-  --muted: #718096;
-  --blue: #2864d7;
-  --green: #15966b;
-  --red: #d94b55;
-  --border: #e6ebf2;
+  --bg:#f3f6fb;--panel:#fff;--text:#192a43;--muted:#718096;
+  --blue:#2864d7;--green:#15966b;--red:#d94b55;
+  --border:#e5eaf2;--nav:#14243d;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-.layout { display: flex; min-height: 100vh; }
-.sidebar {
-  width: 245px;
-  background: #14243d;
-  color: white;
-  padding: 25px 16px;
-  flex-shrink: 0;
-}
-.brand { display:flex; align-items:center; gap:12px; padding: 0 8px 30px; }
-.brand-icon {
-  background:#2864d7;
-  width:42px;height:42px;border-radius:12px;
-  display:grid;place-items:center;font-size:23px;
-}
-.brand h2 { margin:0;font-size:19px; }
-.brand small { color:#a9bad2;font-size:11px; }
-.nav-title {
-  color:#8da1bd;font-size:11px;font-weight:700;
-  letter-spacing:1px;margin:15px 10px;
-}
-.nav-item {
-  display:block;width:100%;padding:13px 12px;
-  color:#c6d2e3;border:0;background:transparent;
-  text-align:left;border-radius:9px;margin:4px 0;
-  font-size:14px;cursor:pointer;
-}
-.nav-item.active,.nav-item:hover {
-  background:#263d60;color:white;
-}
-.sidebar-bottom {
-  margin-top:45px;padding:14px 10px;
-  border-top:1px solid #31425c;
-  color:#a9bad2;font-size:12px;line-height:1.8;
-}
-.main { flex:1;min-width:0;padding:28px 35px; }
-.topbar {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;margin-bottom:30px;
-}
-.topbar h1 { font-size:25px;margin:0 0 5px; }
-.subtitle { color:var(--muted);font-size:14px; }
-.status {
-  background:#e6f7ef;color:#13845c;
-  padding:9px 14px;border-radius:30px;
-  font-size:13px;font-weight:600;
-}
-.welcome { margin-bottom:22px; }
-.welcome h2 { margin:0 0 7px;font-size:23px; }
-.welcome p { margin:0;color:var(--muted);font-size:14px; }
-.security-card {
-  background:linear-gradient(115deg,#173d70,#2864bd);
-  color:white;border-radius:16px;padding:25px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:20px;margin-bottom:23px;
-}
-.security-card h2 { margin:0 0 9px;font-size:22px; }
-.security-card p { margin:0;color:#d8e6fa;font-size:13px;line-height:1.6; }
-.shield { font-size:48px;opacity:.95; }
-.section-heading {
-  display:flex;justify-content:space-between;
-  align-items:center;margin:28px 0 15px;
-}
-.section-heading h3 { margin:0;font-size:17px; }
-.metrics {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-}
-.metric,.panel {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;padding:19px;
-}
-.metric-label { color:var(--muted);font-size:13px; }
-.metric-value { font-size:27px;font-weight:700;margin:12px 0 5px; }
-.metric-note { font-size:12px;color:var(--muted); }
-.metric-icon { font-size:20px; }
-.content-grid {
-  display:grid;grid-template-columns:1.4fr 1fr;
-  gap:16px;
-}
-.panel h3 { margin:0 0 7px;font-size:16px; }
-.panel p { color:var(--muted);font-size:13px;line-height:1.6; }
-.empty {
-  text-align:center;padding:24px 8px;color:var(--muted);
-  font-size:13px;
-}
-.empty .emoji { font-size:27px;margin-bottom:8px; }
-.table-wrap { overflow-x:auto; }
-table { width:100%;border-collapse:collapse;font-size:13px; }
-th,td {
-  text-align:left;padding:13px 10px;
-  border-bottom:1px solid var(--border);
-  white-space:nowrap;
-}
-th { color:var(--muted);font-weight:600; }
-.badge {
-  padding:5px 9px;border-radius:20px;
-  background:#e6f7ef;color:#13845c;font-size:11px;
-}
-.page { display:none; }
-.page.active { display:block; }
-.primary-btn {
-  border:0;background:var(--blue);color:white;
-  border-radius:8px;padding:11px 17px;
-  font-weight:600;cursor:pointer;
-}
-.secondary-btn {
-  border:1px solid var(--border);background:white;
-  color:var(--text);border-radius:8px;
-  padding:10px 15px;cursor:pointer;
-}
-.notice {
-  background:#fff8e8;border:1px solid #f4e2b7;
-  color:#85621b;padding:13px;border-radius:10px;
-  font-size:13px;line-height:1.5;
-}
-.footer { color:var(--muted);font-size:12px;margin-top:28px; }
-@media(max-width:900px) {
-  .sidebar { width:190px; }
-  .main { padding:22px; }
-  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media(max-width:620px) {
-  .layout { display:block; }
-  .sidebar { width:100%;padding:13px; }
-  .brand { padding:0 5px 12px; }
-  .nav-title,.sidebar-bottom { display:none; }
-  .nav-item { display:inline-block;width:auto;margin:2px;padding:9px; }
-  .main { padding:18px 14px; }
-  .content-grid { grid-template-columns:1fr; }
-  .security-card { padding:19px; }
-  .shield { font-size:35px; }
-  .topbar h1 { font-size:21px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--nav);color:white;padding:23px 15px;flex-shrink:0}
+.brand{display:flex;gap:12px;align-items:center;padding:5px 8px 25px}
+.brand-icon{background:var(--blue);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px}
+.brand h2{margin:0;font-size:19px}.brand small{color:#a9bad2;font-size:11px}
+.nav-title{color:#8da1bd;font-size:10px;font-weight:700;letter-spacing:1px;margin:15px 10px}
+.nav-item{display:block;width:100%;padding:11px 12px;color:#c6d2e3;border:0;background:transparent;text-align:left;border-radius:8px;margin:3px 0;font-size:13px;cursor:pointer}
+.nav-item.active,.nav-item:hover{background:#263d60;color:white}
+.sidebar-bottom{margin-top:28px;padding:14px 10px;border-top:1px solid #31425c;color:#a9bad2;font-size:12px;line-height:1.8}
+.main{flex:1;min-width:0;padding:27px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.topbar h1{font-size:24px;margin:0 0 5px}.subtitle{color:var(--muted);font-size:13px}
+.status{background:#e6f7ef;color:#13845c;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:600}
+.page{display:none}.page.active{display:block}
+.welcome{margin-bottom:20px}.welcome h2{margin:0 0 6px;font-size:22px}.welcome p{margin:0;color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(115deg,#173d70,#2864bd);color:white;border-radius:15px;padding:23px;margin-bottom:20px}
+.hero h2{margin:0 0 8px;font-size:21px}.hero p{margin:0;color:#d8e6fa;font-size:13px;line-height:1.6}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}
+.section-heading h3{margin:0;font-size:16px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric,.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px}
+.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:26px;font-weight:700;margin:10px 0 4px}.metric-note{font-size:11px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.panel h3{margin:0 0 7px;font-size:15px}.panel p{color:var(--muted);font-size:12px;line-height:1.6}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+.badge{display:inline-block;padding:5px 8px;border-radius:20px;background:#e6f7ef;color:#13845c;font-size:10px}
+.notice{background:#fff8e8;border:1px solid #f4e2b7;color:#85621b;padding:12px;border-radius:9px;font-size:12px;line-height:1.6;margin:12px 0}
+.info{background:#edf4ff;border:1px solid #d6e5ff;color:#28528c;padding:12px;border-radius:9px;font-size:12px;line-height:1.6;margin:12px 0}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+.primary-btn,.secondary-btn{border-radius:8px;padding:10px 15px;font-weight:600;cursor:pointer;font-size:12px}
+.primary-btn{border:0;background:var(--blue);color:white}.secondary-btn{border:1px solid var(--border);background:white;color:var(--text)}
+.primary-btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-size:12px;font-weight:600;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #dce3ed;border-radius:8px;background:white;color:var(--text);font:12px "Segoe UI",Arial,sans-serif}
+textarea{min-height:145px;resize:vertical;font-family:Consolas,monospace;font-size:11px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.checkline{display:flex;align-items:flex-start;gap:9px;font-size:12px;font-weight:400;line-height:1.5}
+.checkline input{width:auto;margin-top:2px}
+.result{margin-top:14px;padding:14px;border:1px solid var(--border);border-radius:9px;background:#f8faff;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.kv div{padding:12px;background:#f6f8fc;border-radius:8px}
+.kv strong{display:block;font-size:19px;margin-top:5px}
+.muted{color:var(--muted)}.footer{color:var(--muted);font-size:11px;margin-top:25px}
+@media(max-width:950px){.sidebar{width:205px}.main{padding:20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:12px}.brand{padding:0 5px 10px}.nav-title,.sidebar-bottom{display:none}.nav-item{display:inline-block;width:auto;padding:8px;margin:2px}.main{padding:16px 12px}.content-grid,.form-row{grid-template-columns:1fr}.topbar h1{font-size:20px}.kv{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="layout">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">🛡</div>
-      <div>
-        <h2>AURA-IDS</h2>
-        <small>Network Protection</small>
-      </div>
-    </div>
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">🛡</div>
+    <div><h2>AURA-IDS</h2><small>Intelligent Network Security</small></div>
+  </div>
+  <div class="nav-title">MONITORING</div>
+  <button class="nav-item active" data-page="overview">◈ Overview</button>
+  <button class="nav-item" data-page="activity">⌁ Network Activity</button>
+  <button class="nav-item" data-page="alerts">⚠ Security Alerts</button>
+  <div class="nav-title">INTELLIGENCE</div>
+  <button class="nav-item" data-page="unknown">◎ Unknown Detection</button>
+  <button class="nav-item" data-page="drift">↗ Drift Monitoring</button>
+  <button class="nav-item" data-page="adaptive">⟳ Adaptive Learning</button>
+  <button class="nav-item" data-page="evaluation">▤ Model Evaluation</button>
+  <div class="nav-title">SYSTEM</div>
+  <button class="nav-item" data-page="settings">⚙ Settings</button>
+  <div class="sidebar-bottom"><strong>AURA-IDS</strong><br>Adaptive Network Security<br>Local monitoring dashboard</div>
+</aside>
 
-    <div class="nav-title">MAIN MENU</div>
-    <button class="nav-item active" data-page="overview">▦ &nbsp; Overview</button>
-    <button class="nav-item" data-page="activity">◉ &nbsp; Network Activity</button>
-    <button class="nav-item" data-page="alerts">⚑ &nbsp; Security Alerts</button>
-    <button class="nav-item" data-page="settings">⚙ &nbsp; Settings</button>
+<main class="main">
+<header class="topbar">
+  <div><h1 id="page-title">Security Overview</h1><div class="subtitle">Network threat monitoring and intelligent analysis</div></div>
+  <div class="status" id="connection-status">Checking API...</div>
+</header>
 
-    <div class="sidebar-bottom">
-      <strong>AURA-IDS</strong><br>
-      Adaptive Network Security<br>
-      Local monitoring dashboard
-    </div>
-  </aside>
+<section class="page active" id="overview">
+  <div class="welcome"><h2>Welcome to AURA-IDS</h2><p>Your network security overview and detection control centre.</p></div>
+  <div class="hero"><h2 id="security-title">Checking monitoring status...</h2><p id="security-description">Connecting to the live monitoring service.</p></div>
+  <div class="section-heading"><h3>Live Security Summary</h3></div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Flows Analyzed</div><div class="metric-value" id="total-flows">—</div><div class="metric-note">Processed network flows</div></div>
+    <div class="metric"><div class="metric-label">Normal Activity</div><div class="metric-value" id="benign-flows">—</div><div class="metric-note">BENIGN predictions</div></div>
+    <div class="metric"><div class="metric-label">Threat Predictions</div><div class="metric-value" id="attack-flows">—</div><div class="metric-note">Known attack classifications</div></div>
+    <div class="metric"><div class="metric-label">Security Alerts</div><div class="metric-value" id="alert-count">—</div><div class="metric-note">Received attack predictions</div></div>
+  </div>
+  <div class="section-heading"><h3>Recent Network Activity</h3></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Network Flow</th><th>Classification</th><th>Confidence</th><th>Status</th></tr></thead><tbody id="recent-table"><tr><td colspan="4">Waiting for live data...</td></tr></tbody></table></div></div>
+</section>
 
-  <main class="main">
-    <header class="topbar">
-      <div>
-        <h1 id="page-title">Security Overview</h1>
-        <div class="subtitle">Understand your computer's network security at a glance.</div>
-      </div>
-      <div class="status" id="connection-status">● Checking connection</div>
-    </header>
+<section class="page" id="activity">
+  <div class="section-heading"><h3>Network Activity</h3><button class="secondary-btn" onclick="refreshDashboard()">Refresh</button></div>
+  <div class="panel"><h3>Analyzed network connections</h3><p>Actual flow predictions received from the live monitoring pipeline.</p><div class="table-wrap"><table><thead><tr><th>Network Flow</th><th>Prediction</th><th>Confidence</th><th>Decision</th></tr></thead><tbody id="activity-table"><tr><td colspan="4">No data received.</td></tr></tbody></table></div></div>
+</section>
 
-    <section class="page active" id="overview">
-      <div class="welcome">
-        <h2>Welcome to AURA-IDS 👋</h2>
-        <p>Your network security overview, made simple.</p>
-      </div>
+<section class="page" id="alerts">
+  <div class="section-heading"><h3>Security Alerts</h3></div>
+  <div class="panel"><h3>Known attack predictions</h3><p>Alerts generated from production model predictions. A prediction is not a confirmed incident.</p><div id="alerts-content" class="empty">No prediction alerts received yet.</div></div>
+</section>
 
-      <div class="security-card">
-        <div>
-          <h2 id="security-title">Checking monitoring status...</h2>
-          <p id="security-description">Connecting to the AURA-IDS monitoring service.</p>
-        </div>
-        <div class="shield">🛡️</div>
-      </div>
+<section class="page" id="unknown">
+  <div class="section-heading"><h3>Experimental Unknown Attack Detection</h3><button class="secondary-btn" onclick="loadUnknownInfo()">Refresh detector info</button></div>
+  <div class="notice">Research experiment: this source-held-out detector is separate from the production 15-class LightGBM model. A novelty flag indicates an unusual sample, not proof of a zero-day attack.</div>
+  <div class="panel">
+    <h3>Detector information</h3><div id="unknown-info" class="muted">Loading detector information...</div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h3>Analyze a custom flow</h3>
+    <p>Enter a JSON object containing the 30 experimental features. The dashboard will arrange them in the detector's required feature order.</p>
+    <label for="unknown-features">Feature values (JSON object)</label>
+    <textarea id="unknown-features" placeholder='{"Destination Port":80,"Init_Win_bytes_forward":29200,...}'></textarea>
+    <button class="primary-btn" style="margin-top:12px" id="unknown-run">Analyze flow</button>
+    <div id="unknown-result" class="result" hidden></div>
+  </div>
+</section>
 
-      <div class="section-heading"><h3>Security Summary</h3></div>
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-icon">🌐</div>
-          <div class="metric-value" id="total-flows">—</div>
-          <div class="metric-label">Flows Analyzed</div>
-          <div class="metric-note">Network activity processed</div>
-        </div>
-        <div class="metric">
-          <div class="metric-icon">✓</div>
-          <div class="metric-value" id="benign-flows">—</div>
-          <div class="metric-label">Normal Activity</div>
-          <div class="metric-note">Classified as BENIGN</div>
-        </div>
-        <div class="metric">
-          <div class="metric-icon">⚠️</div>
-          <div class="metric-value" id="attack-flows">—</div>
-          <div class="metric-label">Threat Predictions</div>
-          <div class="metric-note">Known attack classifications</div>
-        </div>
-        <div class="metric">
-          <div class="metric-icon">🔔</div>
-          <div class="metric-value" id="alert-count">—</div>
-          <div class="metric-label">Security Alerts</div>
-          <div class="metric-note">Based on predictions received</div>
-        </div>
-      </div>
+<section class="page" id="drift">
+  <div class="section-heading"><h3>ADWIN Drift Monitoring</h3><button class="secondary-btn" onclick="loadDrift()">Refresh status</button></div>
+  <div class="info">The existing live ADWIN monitor tracks prediction uncertainty (1 − confidence) separately by predicted class. Signals indicate potential prediction-distribution changes, not confirmed concept drift.</div>
+  <div class="panel"><h3>Monitor status</h3><div id="drift-summary" class="muted">Loading ADWIN status...</div><div class="table-wrap"><table><thead><tr><th>Predicted Class</th><th>Samples</th><th>Drift Events</th><th>Window Width</th><th>Mean Uncertainty</th></tr></thead><tbody id="drift-table"><tr><td colspan="5">Waiting for status...</td></tr></tbody></table></div></div>
+  <div class="panel" style="margin-top:14px"><h3>Recent drift alerts</h3><div id="drift-alerts" class="empty">No drift alerts received.</div></div>
+</section>
 
-      <div class="section-heading"><h3>Recent Network Activity</h3></div>
-      <div class="panel">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Network Flow</th><th>Classification</th><th>Confidence</th><th>Status</th></tr></thead>
-            <tbody id="recent-table">
-              <tr><td colspan="4">Waiting for live prediction data...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+<section class="page" id="adaptive">
+  <div class="section-heading"><h3>Verified Feedback & Adaptive Learning</h3><button class="secondary-btn" onclick="loadAdaptive()">Refresh status</button></div>
+  <div class="notice">Prototype workflow: feedback requires explicit analyst confirmation. This checkbox is not authenticated analyst identity. Candidate training requires at least 30 verified samples for every one of the 15 production classes. Production model replacement and automatic promotion are disabled.</div>
+  <div class="panel"><h3>Feedback buffer status</h3><div id="adaptive-summary">Loading feedback status...</div><div class="table-wrap"><table><thead><tr><th>Production Class</th><th>Verified Samples</th><th>Required</th><th>Status</th></tr></thead><tbody id="adaptive-table"></tbody></table></div></div>
+  <div class="panel" style="margin-top:14px">
+    <h3>Submit verified analyst feedback</h3>
+    <p>Enter exactly the 30 production model features as a JSON object. Only submit a sample after independent verification.</p>
+    <label for="feedback-label">Verified class label</label><select id="feedback-label"><option value="">Loading supported labels...</option></select>
+    <label for="feedback-features">Feature values (JSON object)</label>
+    <textarea id="feedback-features" placeholder='{"Destination Port":80,"Init_Win_bytes_forward":29200,...}'></textarea>
+    <label class="checkline"><input type="checkbox" id="analyst-confirmed"><span>I confirm that this sample has been reviewed and its label independently verified.</span></label>
+    <button class="primary-btn" style="margin-top:12px" id="feedback-submit">Submit verified feedback</button>
+    <div id="feedback-result" class="result" hidden></div>
+  </div>
+</section>
 
-    <section class="page" id="activity">
-      <div class="section-heading"><h3>Network Activity</h3></div>
-      <div class="panel">
-        <h3>Recent analyzed connections</h3>
-        <p>Here you can review network flows processed by the detection engine.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Network Flow</th><th>Prediction</th><th>Confidence</th><th>Decision</th></tr></thead>
-            <tbody id="activity-table"><tr><td colspan="4">No data received yet.</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+<section class="page" id="evaluation">
+  <div class="section-heading"><h3>Model Evaluation</h3><button class="secondary-btn" onclick="loadEvaluation()">Refresh metrics</button></div>
+  <div id="evaluation-content">Loading evaluation results...</div>
+</section>
 
-    <section class="page" id="alerts">
-      <div class="section-heading"><h3>Security Alerts</h3></div>
-      <div class="panel">
-        <h3>Threat notifications</h3>
-        <p>Alerts will appear here when the model classifies a flow as a known attack.</p>
-        <div class="empty" id="alerts-content">
-          <div class="emoji">🔔</div>
-          No prediction alerts received yet.
-        </div>
-      </div>
-    </section>
+<section class="page" id="settings">
+  <div class="section-heading"><h3>System Information</h3></div>
+  <div class="panel"><h3>Production protection</h3><p>AURA-IDS captures network flows, extracts selected CICIDS2017 features and uses LightGBM for production classification.</p>
+    <p><strong>Production model:</strong> LightGBM</p><p><strong>Selected features:</strong> 30</p><p><strong>Production classes:</strong> 15</p><p><strong>Backend:</strong> FastAPI</p><p><strong>API address:</strong> http://127.0.0.1:8000</p>
+    <div class="notice">The dashboard displays actual backend responses. If the sensor is disconnected, monitoring is not active. Experimental research components are identified separately from production inference.</div>
+    <button class="secondary-btn" onclick="refreshDashboard()">Refresh dashboard data</button>
+  </div>
+</section>
 
-    <section class="page" id="settings">
-      <div class="section-heading"><h3>Monitoring Information</h3></div>
-      <div class="panel">
-        <h3>About your protection</h3>
-        <p>AURA-IDS analyzes network flows captured from this computer and classifies them using its trained machine-learning model.</p>
-        <div class="notice">
-          The dashboard displays actual predictions received from the monitoring pipeline. A missing connection does not mean your computer is protected.
-        </div>
-        <p><strong>Prediction engine:</strong> LightGBM</p>
-        <p><strong>Model features:</strong> 30 selected network features</p>
-        <p><strong>API address:</strong> http://127.0.0.1:8000</p>
-        <button class="secondary-btn" id="refresh-btn">Refresh dashboard data</button>
-      </div>
-    </section>
-
-    <div class="footer">AURA-IDS · Local Network Monitoring · Machine-learning based classification</div>
-  </main>
+<div class="footer">AURA-IDS · Local Network Monitoring · Machine-learning based classification</div>
+</main>
 </div>
 
 <script>
-const titles = {
-  overview: "Security Overview",
-  activity: "Network Activity",
-  alerts: "Security Alerts",
-  settings: "Settings"
+const titles={
+ overview:"Security Overview",activity:"Network Activity",alerts:"Security Alerts",
+ unknown:"Unknown Attack Detection",drift:"Drift Monitoring",
+ adaptive:"Adaptive Learning",evaluation:"Model Evaluation",settings:"Settings"
 };
+let unknownFeatures=[];
+let adaptiveLabels=[];
 
-document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-    button.classList.add("active");
-    document.getElementById(button.dataset.page).classList.add("active");
-    document.getElementById("page-title").textContent = titles[button.dataset.page];
-  });
+document.querySelectorAll(".nav-item").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById(button.dataset.page).classList.add("active");
+  document.getElementById("page-title").textContent=titles[button.dataset.page];
+  const page=button.dataset.page;
+  if(page==="unknown")loadUnknownInfo();
+  if(page==="drift")loadDrift();
+  if(page==="adaptive")loadAdaptive();
+  if(page==="evaluation")loadEvaluation();
+ });
 });
 
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  })[ch]);
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function renderRows(items) {
-  if (!items || !items.length) {
-    return '<tr><td colspan="4">No prediction data received yet.</td></tr>';
-  }
-  return items.map(item => {
-    const name = safeText(item.flow_key || item.flow_id || "Network flow");
-    const prediction = safeText(item.predicted_class || "Unknown");
-    const confidence = Number(item.confidence);
-    const confidenceText = Number.isFinite(confidence)
-      ? (confidence * 100).toFixed(1) + "%"
-      : "—";
-    const benign = prediction === "BENIGN";
-    return `<tr>
-      <td>${name}</td>
-      <td>${prediction}</td>
-      <td>${confidenceText}</td>
-      <td><span class="badge" style="${benign ? "" : "background:#fdebed;color:#bd3540"}">${benign ? "NORMAL" : "REVIEW"}</span></td>
-    </tr>`;
-  }).join("");
+function showResult(id,content){
+ const el=document.getElementById(id);el.hidden=false;el.innerHTML=content;
 }
-
-async function refreshDashboard() {
-  const connection = document.getElementById("connection-status");
-  try {
-    const response = await fetch("/events", {cache:"no-store"});
-    if (!response.ok) throw new Error("Dashboard API unavailable");
-    const data = await response.json();
-
-    connection.textContent = "● API Connected";
-    connection.style.background = "#e6f7ef";
-    connection.style.color = "#13845c";
-
-    document.getElementById("total-flows").textContent = data.total_flows ?? 0;
-    document.getElementById("benign-flows").textContent = data.benign_count ?? 0;
-    document.getElementById("attack-flows").textContent = data.attack_count ?? 0;
-    document.getElementById("alert-count").textContent = data.attack_count ?? 0;
-
-    const monitoring = data.monitoring_active === true;
-    document.getElementById("security-title").textContent =
-      monitoring ? "Monitoring is active" : "Monitoring is not active";
-    document.getElementById("security-description").textContent =
-      monitoring
-        ? "Your network traffic is being analyzed by AURA-IDS."
-        : "Start the live monitoring service to analyze network traffic.";
-
-    const items = data.recent_predictions || [];
-    document.getElementById("recent-table").innerHTML = renderRows(items.slice(0,8));
-    document.getElementById("activity-table").innerHTML = renderRows(items);
-
-    const attacks = data.recent_attacks || [];
-
-    document.getElementById("alerts-content").innerHTML = attacks.length
-      ? attacks.map(item =>
-        `<div class="notice" style="margin:10px 0">
-          <strong>Known attack prediction:</strong> ${safeText(item.predicted_class)}
-          <br>Flow: ${safeText(item.flow_key || "Network flow")}
-          <br>Confidence: ${(Number(item.confidence)*100).toFixed(1)}%
-        </div>`).join("")
-      : '<div class="empty"><div class="emoji">✓</div>No attack predictions in the recent activity.</div>';
-  } catch (error) {
-    connection.textContent = "● API Disconnected";
-    connection.style.background = "#fdebed";
-    connection.style.color = "#bd3540";
-    document.getElementById("security-title").textContent = "Monitoring status unavailable";
-    document.getElementById("security-description").textContent =
-      "The dashboard cannot currently reach the AURA-IDS API.";
-  }
+function renderRows(items){
+ if(!items?.length)return '<tr><td colspan="4">No prediction data received yet.</td></tr>';
+ return items.map(item=>{
+  const name=safe(item.flow_key||"Network flow");
+  const label=safe(item.predicted_class||"Unknown");
+  const conf=Number(item.confidence);
+  const confidence=Number.isFinite(conf)?(conf*100).toFixed(1)+"%":"—";
+  const benign=label==="BENIGN";
+  return `<tr><td>${name}</td><td>${label}</td><td>${confidence}</td><td><span class="badge" style="${benign?"":"background:#fdebed;color:#bd3540"}">${benign?"NORMAL":"REVIEW"}</span></td></tr>`;
+ }).join("");
 }
-
-document.getElementById("refresh-btn").addEventListener("click", refreshDashboard);
+async function getJSON(url){
+ const response=await fetch(url,{cache:"no-store"});
+ if(!response.ok)throw new Error(`${url}: HTTP ${response.status} - ${await response.text()}`);
+ return response.json();
+}
+async function postJSON(url,body){
+ const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);
+ return data;
+}
+async function refreshDashboard(){
+ const connection=document.getElementById("connection-status");
+ try{
+  const data=await getJSON("/events");
+  connection.textContent="● API Connected";connection.style.background="#e6f7ef";connection.style.color="#13845c";
+  document.getElementById("total-flows").textContent=data.total_flows??0;
+  document.getElementById("benign-flows").textContent=data.benign_count??0;
+  document.getElementById("attack-flows").textContent=data.attack_count??0;
+  document.getElementById("alert-count").textContent=data.attack_count??0;
+  const active=data.monitoring_active===true;
+  document.getElementById("security-title").textContent=active?"Live monitoring is active":"Live monitoring is not active";
+  document.getElementById("security-description").textContent=active?"Network flows are being analyzed by the production IDS pipeline.":"Start the live monitoring service to begin analyzing network traffic.";
+  const items=data.recent_predictions||[];
+  document.getElementById("recent-table").innerHTML=renderRows(items.slice(0,8));
+  document.getElementById("activity-table").innerHTML=renderRows(items);
+  const attacks=data.recent_attacks||[];
+  document.getElementById("alerts-content").innerHTML=attacks.length?attacks.map(a=>`<div class="notice"><strong>Attack prediction:</strong> ${safe(a.predicted_class)}<br>Flow: ${safe(a.flow_key)}<br>Confidence: ${(Number(a.confidence)*100).toFixed(1)}%</div>`).join(""):'<div class="empty">No attack predictions in recent activity.</div>';
+ }catch(error){
+  connection.textContent="● API Disconnected";connection.style.background="#fdebed";connection.style.color="#bd3540";
+  document.getElementById("security-title").textContent="Monitoring status unavailable";
+  document.getElementById("security-description").textContent="The dashboard cannot reach the AURA-IDS backend.";
+ }
+}
+async function loadUnknownInfo(){
+ const el=document.getElementById("unknown-info");
+ try{
+  const data=await getJSON("/api/unknown/info");unknownFeatures=data.features||[];
+  el.innerHTML=`<div class="kv"><div>Detector<strong>Experimental</strong></div><div>Features<strong>${data.feature_count}</strong></div><div>Supported classes<strong>${data.supported_classes.length}</strong></div></div><p><strong>Supported classes:</strong> ${data.supported_classes.map(safe).join(", ")}</p><p class="muted">${safe(data.warning)}</p>`;
+ }catch(e){el.textContent=e.message;}
+}
+document.getElementById("unknown-run").addEventListener("click",async()=>{
+ const button=document.getElementById("unknown-run");button.disabled=true;
+ try{
+  const obj=JSON.parse(document.getElementById("unknown-features").value);
+  if(!unknownFeatures.length)await loadUnknownInfo();
+  const values=unknownFeatures.map(k=>{
+   if(!(k in obj))throw new Error("Missing feature: "+k);
+   const n=Number(obj[k]);if(!Number.isFinite(n))throw new Error("Invalid numeric feature: "+k);return n;
+  });
+  const result=await postJSON("/api/unknown/detect",{feature_values:values});
+  showResult("unknown-result",`<strong>Experimental detection result</strong><pre>${safe(JSON.stringify(result.result,null,2))}</pre><p>${safe(result.detector)}. Production model modified: No.</p>`);
+ }catch(e){showResult("unknown-result",`<strong>Analysis failed</strong><p>${safe(e.message)}</p>`);}
+ finally{button.disabled=false;}
+});
+async function loadDrift(){
+ try{
+  const d=await getJSON("/api/drift/status");
+  document.getElementById("drift-summary").innerHTML=`<p><strong>Monitor:</strong> ${safe(d.monitor)}</p><p><strong>Signal:</strong> ${safe(d.signal)}</p><p>${safe(d.interpretation)}</p>`;
+  const entries=Object.entries(d.classes||{});
+  document.getElementById("drift-table").innerHTML=entries.length?entries.map(([name,v])=>`<tr><td>${safe(name)}</td><td>${v.samples_seen??0}</td><td>${v.drift_events??0}</td><td>${v.window_width??"—"}</td><td>${Number(v.mean_uncertainty??0).toFixed(4)}</td></tr>`).join(""):'<tr><td colspan="5">No live prediction batches reported yet.</td></tr>';
+  const alerts=d.recent_alerts||[];
+  document.getElementById("drift-alerts").innerHTML=alerts.length?alerts.map(a=>`<div class="notice">Potential distribution change · ${safe(a.predicted_class||"Class")} · ${safe(a.samples_seen??"")} samples</div>`).join(""):'<div class="empty">No drift alerts received.</div>';
+ }catch(e){document.getElementById("drift-summary").textContent=e.message;}
+}
+async function loadAdaptive(){
+ try{
+  const d=await getJSON("/api/adaptive/status");adaptiveLabels=d.supported_classes||[];
+  document.getElementById("feedback-label").innerHTML=adaptiveLabels.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join("");
+  document.getElementById("adaptive-summary").innerHTML=`<div class="kv"><div>Verified samples<strong>${d.feedback_samples}</strong></div><div>Minimum per class<strong>${d.minimum_samples_per_class}</strong></div><div>Training eligibility<strong>${d.candidate_training_eligible?"Eligible":"Blocked"}</strong></div></div><p>Production model modified: <strong>No</strong> · Automatic promotion: <strong>No</strong></p>`;
+  document.getElementById("adaptive-table").innerHTML=Object.entries(d.samples_per_class||{}).map(([label,count])=>`<tr><td>${safe(label)}</td><td>${count}</td><td>${d.minimum_samples_per_class}</td><td>${count>=d.minimum_samples_per_class?"Threshold met":"Collect more feedback"}</td></tr>`).join("");
+ }catch(e){document.getElementById("adaptive-summary").textContent=e.message;}
+}
+document.getElementById("feedback-submit").addEventListener("click",async()=>{
+ const button=document.getElementById("feedback-submit");button.disabled=true;
+ try{
+  if(!document.getElementById("analyst-confirmed").checked)throw new Error("Explicit analyst confirmation is required.");
+  const features=JSON.parse(document.getElementById("feedback-features").value);
+  const label=document.getElementById("feedback-label").value;
+  const result=await postJSON("/api/adaptive/feedback",{feature_values:features,label,analyst_confirmed:true});
+  showResult("feedback-result",`<strong>Feedback accepted</strong><p>Label: ${safe(result.label)}<br>Verified samples: ${result.verified_samples}<br>Production model modified: No</p>`);
+  document.getElementById("feedback-features").value="";
+  document.getElementById("analyst-confirmed").checked=false;
+  await loadAdaptive();
+ }catch(e){showResult("feedback-result",`<strong>Feedback not accepted</strong><p>${safe(e.message)}</p>`);}
+ finally{button.disabled=false;}
+});
+async function loadEvaluation(){
+ const el=document.getElementById("evaluation-content");
+ try{
+  const d=await getJSON("/api/evaluation/summary");
+  const p=d.production_model,u=d.experimental_unknown_detector;
+  el.innerHTML=`
+   <div class="panel"><h3>Production LightGBM Model</h3><p>${safe(p.dataset)} · ${p.classes} classes · ${p.features} selected features</p>
+    <div class="kv"><div>Test accuracy<strong>${(p.accuracy*100).toFixed(3)}%</strong></div><div>Macro F1<strong>${p.macro_f1.toFixed(4)}</strong></div><div>Weighted F1<strong>${p.weighted_f1.toFixed(4)}</strong></div></div>
+    <p>Training samples: ${p.training_samples.toLocaleString()} · Test samples: ${p.test_samples.toLocaleString()}</p>
+    <span class="badge">Production inference model</span>
+   </div>
+   <div class="panel" style="margin-top:14px"><h3>Experimental Open-set Detector</h3><p>Source-held-out research experiment · ${u.supported_classes} of ${u.total_production_classes} classes supported</p>
+    <div class="kv"><div>Unknown precision<strong>${(u.unknown_precision*100).toFixed(2)}%</strong></div><div>Unknown recall<strong>${(u.unknown_recall*100).toFixed(2)}%</strong></div><div>Unknown F1<strong>${u.unknown_f1.toFixed(4)}</strong></div></div>
+    <p>Benign false-positive rate: ${(u.benign_false_positive_rate*100).toFixed(3)}%</p>
+    <strong>Limitations</strong><ul>${u.limitations.map(x=>`<li>${safe(x)}</li>`).join("")}</ul><span class="badge">Experimental research evaluation</span>
+   </div>
+   <div class="notice">${safe(d.important_note)}</div>`;
+ }catch(e){el.textContent=e.message;}
+}
+document.getElementById("refresh-btn")?.addEventListener("click",refreshDashboard);
 refreshDashboard();
-setInterval(refreshDashboard, 2000);
+loadUnknownInfo();
+loadDrift();
+loadAdaptive();
+loadEvaluation();
+setInterval(refreshDashboard,2000);
+setInterval(loadDrift,5000);
 </script>
 </body>
 </html>

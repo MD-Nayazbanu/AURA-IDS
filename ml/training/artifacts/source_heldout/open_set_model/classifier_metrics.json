@@ -1,0 +1,139 @@
+{
+  "experiment": "source_file_held_out_open_set",
+  "training_data": "source_heldout/train.csv",
+  "validation_data": "source_heldout/validation.csv",
+  "accuracy": 0.9993451211525868,
+  "macro_f1": 0.998474169689576,
+  "weighted_f1": 0.9993451550937562,
+  "training_rows": 191026,
+  "validation_rows": 33594,
+  "feature_count": 30,
+  "features": [
+    "Destination Port",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "Flow IAT Mean",
+    "min_seg_size_forward",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Mean",
+    "Fwd Header Length",
+    "Fwd IAT Min",
+    "Average Packet Size",
+    "Flow IAT Max",
+    "Bwd Packet Length Mean",
+    "Fwd Packet Length Max",
+    "Fwd IAT Total",
+    "Subflow Bwd Bytes",
+    "Bwd Packets/s",
+    "Total Length of Fwd Packets",
+    "Bwd Packet Length Min",
+    "Packet Length Mean",
+    "Flow Duration",
+    "Bwd Header Length",
+    "Avg Fwd Segment Size",
+    "Fwd IAT Mean",
+    "Avg Bwd Segment Size",
+    "Max Packet Length",
+    "Flow IAT Std",
+    "Subflow Fwd Bytes",
+    "Flow IAT Min",
+    "Fwd IAT Max",
+    "Packet Length Std"
+  ],
+  "classes": [
+    "BENIGN",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator"
+  ],
+  "classification_report": {
+    "BENIGN": {
+      "precision": 0.9998677248677249,
+      "recall": 0.9996032795556731,
+      "f1-score": 0.9997354847242428,
+      "support": 15124.0
+    },
+    "DDoS": {
+      "precision": 0.9995474089160443,
+      "recall": 0.9997736532367587,
+      "f1-score": 0.9996605182754328,
+      "support": 4418.0
+    },
+    "DoS GoldenEye": {
+      "precision": 0.9986928104575163,
+      "recall": 0.9986928104575163,
+      "f1-score": 0.9986928104575163,
+      "support": 1530.0
+    },
+    "DoS Hulk": {
+      "precision": 0.9990960451977401,
+      "recall": 1.0,
+      "f1-score": 0.9995478182229256,
+      "support": 4421.0
+    },
+    "DoS Slowhttptest": {
+      "precision": 0.9959731543624161,
+      "recall": 0.9906542056074766,
+      "f1-score": 0.9933065595716198,
+      "support": 749.0
+    },
+    "DoS slowloris": {
+      "precision": 0.9907300115874855,
+      "recall": 0.9953434225844005,
+      "f1-score": 0.9930313588850174,
+      "support": 859.0
+    },
+    "FTP-Patator": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1071.0
+    },
+    "Heartbleed": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Infiltration": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "PortScan": {
+      "precision": 1.0,
+      "recall": 0.9995539696699376,
+      "f1-score": 0.9997769350881106,
+      "support": 4484.0
+    },
+    "SSH-Patator": {
+      "precision": 0.9989293361884368,
+      "recall": 1.0,
+      "f1-score": 0.9994643813604713,
+      "support": 933.0
+    },
+    "accuracy": 0.9993451211525868,
+    "macro avg": {
+      "precision": 0.9984396810524877,
+      "recall": 0.9985110310101603,
+      "f1-score": 0.998474169689576,
+      "support": 33594.0
+    },
+    "weighted avg": {
+      "precision": 0.9993458826738308,
+      "recall": 0.9993451211525868,
+      "f1-score": 0.9993451550937562,
+      "support": 33594.0
+    }
+  },
+  "model": "ml\\training\\artifacts\\source_heldout\\open_set_model\\source_heldout_lightgbm.pkl",
+  "encoder": "ml\\training\\artifacts\\source_heldout\\open_set_model\\source_heldout_label_encoder.pkl"
+}

@@ -1,0 +1,206 @@
+{
+    "experiment": "source_file_held_out_novelty_diagnostics",
+    "test_rows": 104141,
+    "supported_predictions": 104141,
+    "novelty_flags": 2564,
+    "class_detector_summary": [
+        {
+            "predicted_class": "DoS slowloris",
+            "total_samples": 1290,
+            "novelty_flags": 1279,
+            "novelty_rate": 0.9914728682170543,
+            "benign_samples": 2,
+            "benign_flags": 1,
+            "benign_flag_rate": 0.5,
+            "unknown_samples": 1288,
+            "unknown_flags": 1278,
+            "unknown_flag_rate": 0.9922360248447205,
+            "median_distance": 10.272014443390134,
+            "median_threshold_ratio": 1.2104029143830775
+        },
+        {
+            "predicted_class": "BENIGN",
+            "total_samples": 102236,
+            "novelty_flags": 1099,
+            "novelty_rate": 0.010749638092257131,
+            "benign_samples": 99955,
+            "benign_flags": 1032,
+            "benign_flag_rate": 0.010324646090740833,
+            "unknown_samples": 2281,
+            "unknown_flags": 67,
+            "unknown_flag_rate": 0.029373081981587022,
+            "median_distance": 1.8500496519623915,
+            "median_threshold_ratio": 0.14078626768659097
+        },
+        {
+            "predicted_class": "PortScan",
+            "total_samples": 132,
+            "novelty_flags": 132,
+            "novelty_rate": 1.0,
+            "benign_samples": 2,
+            "benign_flags": 2,
+            "benign_flag_rate": 1.0,
+            "unknown_samples": 130,
+            "unknown_flags": 130,
+            "unknown_flag_rate": 1.0,
+            "median_distance": 17.15291176576343,
+            "median_threshold_ratio": 1.2308304347051369
+        },
+        {
+            "predicted_class": "DoS Slowhttptest",
+            "total_samples": 416,
+            "novelty_flags": 32,
+            "novelty_rate": 0.07692307692307693,
+            "benign_samples": 3,
+            "benign_flags": 0,
+            "benign_flag_rate": 0.0,
+            "unknown_samples": 413,
+            "unknown_flags": 32,
+            "unknown_flag_rate": 0.0774818401937046,
+            "median_distance": 8.285615061009135,
+            "median_threshold_ratio": 0.9692013769151815
+        },
+        {
+            "predicted_class": "FTP-Patator",
+            "total_samples": 18,
+            "novelty_flags": 18,
+            "novelty_rate": 1.0,
+            "benign_samples": 10,
+            "benign_flags": 10,
+            "benign_flag_rate": 1.0,
+            "unknown_samples": 8,
+            "unknown_flags": 8,
+            "unknown_flag_rate": 1.0,
+            "median_distance": 26.80249647541829,
+            "median_threshold_ratio": 1.402356430221146
+        },
+        {
+            "predicted_class": "DDoS",
+            "total_samples": 4,
+            "novelty_flags": 3,
+            "novelty_rate": 0.75,
+            "benign_samples": 4,
+            "benign_flags": 3,
+            "benign_flag_rate": 0.75,
+            "unknown_samples": 0,
+            "unknown_flags": 0,
+            "unknown_flag_rate": null,
+            "median_distance": 63.70530915049399,
+            "median_threshold_ratio": 8.640711824383088
+        },
+        {
+            "predicted_class": "SSH-Patator",
+            "total_samples": 1,
+            "novelty_flags": 1,
+            "novelty_rate": 1.0,
+            "benign_samples": 1,
+            "benign_flags": 1,
+            "benign_flag_rate": 1.0,
+            "unknown_samples": 0,
+            "unknown_flags": 0,
+            "unknown_flag_rate": null,
+            "median_distance": 18.323403235294855,
+            "median_threshold_ratio": 1.2452202877778586
+        },
+        {
+            "predicted_class": "DoS GoldenEye",
+            "total_samples": 11,
+            "novelty_flags": 0,
+            "novelty_rate": 0.0,
+            "benign_samples": 3,
+            "benign_flags": 0,
+            "benign_flag_rate": 0.0,
+            "unknown_samples": 8,
+            "unknown_flags": 0,
+            "unknown_flag_rate": 0.0,
+            "median_distance": 4.180020346871738,
+            "median_threshold_ratio": 0.39670333978042815
+        },
+        {
+            "predicted_class": "DoS Hulk",
+            "total_samples": 33,
+            "novelty_flags": 0,
+            "novelty_rate": 0.0,
+            "benign_samples": 15,
+            "benign_flags": 0,
+            "benign_flag_rate": 0.0,
+            "unknown_samples": 18,
+            "unknown_flags": 0,
+            "unknown_flag_rate": 0.0,
+            "median_distance": 1.8728776822839197,
+            "median_threshold_ratio": 0.1884096504562793
+        }
+    ],
+    "unknown_family_summary": [
+        {
+            "actual_class": "Bot",
+            "total": 1966,
+            "novelty_detected": 49,
+            "novelty_recall": 0.024923702950152594,
+            "predicted_class_distribution": {
+                "BENIGN": 1966
+            },
+            "detected_by_predicted_class": {
+                "BENIGN": 49
+            }
+        },
+        {
+            "actual_class": "Web Attack - Brute Force",
+            "total": 1507,
+            "novelty_detected": 968,
+            "novelty_recall": 0.6423357664233577,
+            "predicted_class_distribution": {
+                "DoS slowloris": 847,
+                "DoS Slowhttptest": 301,
+                "BENIGN": 269,
+                "PortScan": 80,
+                "FTP-Patator": 8,
+                "DoS GoldenEye": 2
+            },
+            "detected_by_predicted_class": {
+                "DoS slowloris": 846,
+                "PortScan": 80,
+                "DoS Slowhttptest": 32,
+                "FTP-Patator": 8,
+                "BENIGN": 2
+            }
+        },
+        {
+            "actual_class": "Web Attack - Sql Injection",
+            "total": 21,
+            "novelty_detected": 0,
+            "novelty_recall": 0.0,
+            "predicted_class_distribution": {
+                "BENIGN": 8,
+                "DoS slowloris": 7,
+                "DoS GoldenEye": 5,
+                "DoS Hulk": 1
+            },
+            "detected_by_predicted_class": {}
+        },
+        {
+            "actual_class": "Web Attack - XSS",
+            "total": 652,
+            "novelty_detected": 498,
+            "novelty_recall": 0.7638036809815951,
+            "predicted_class_distribution": {
+                "DoS slowloris": 434,
+                "DoS Slowhttptest": 112,
+                "PortScan": 50,
+                "BENIGN": 38,
+                "DoS Hulk": 17,
+                "DoS GoldenEye": 1
+            },
+            "detected_by_predicted_class": {
+                "DoS slowloris": 432,
+                "PortScan": 50,
+                "BENIGN": 16
+            }
+        }
+    ],
+    "notes": [
+        "No models were retrained or modified.",
+        "Test data was not used for fitting or calibration.",
+        "Distances use the same class-conditional logic as the evaluator."
+    ]
+}

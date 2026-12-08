@@ -1,0 +1,66 @@
+{
+    "experiment": "source_file_held_out_open_set",
+    "target_fpr": 0.01,
+    "minimum_training_rows": 100,
+    "minimum_validation_rows": 30,
+    "models": {
+        "BENIGN": {
+            "training_rows": 84866,
+            "correct_validation_rows": 15118,
+            "threshold": 13.14083882158769,
+            "validation_fpr": 0.010054239978833179
+        },
+        "DDoS": {
+            "training_rows": 25581,
+            "correct_validation_rows": 4417,
+            "threshold": 7.372692255599242,
+            "validation_fpr": 0.010187910346388952
+        },
+        "DoS GoldenEye": {
+            "training_rows": 8763,
+            "correct_validation_rows": 1528,
+            "threshold": 10.536892250983678,
+            "validation_fpr": 0.010471204188481676
+        },
+        "DoS Hulk": {
+            "training_rows": 24920,
+            "correct_validation_rows": 4421,
+            "threshold": 9.940455161125216,
+            "validation_fpr": 0.010178692603483374
+        },
+        "DoS Slowhttptest": {
+            "training_rows": 4750,
+            "correct_validation_rows": 742,
+            "threshold": 8.548909708920316,
+            "validation_fpr": 0.01078167115902965
+        },
+        "DoS slowloris": {
+            "training_rows": 4935,
+            "correct_validation_rows": 855,
+            "threshold": 8.486442259291495,
+            "validation_fpr": 0.010526315789473684
+        },
+        "FTP-Patator": {
+            "training_rows": 6867,
+            "correct_validation_rows": 1071,
+            "threshold": 19.112470908121157,
+            "validation_fpr": 0.01027077497665733
+        },
+        "PortScan": {
+            "training_rows": 25338,
+            "correct_validation_rows": 4482,
+            "threshold": 13.936047795139755,
+            "validation_fpr": 0.010040160642570281
+        },
+        "SSH-Patator": {
+            "training_rows": 4964,
+            "correct_validation_rows": 933,
+            "threshold": 14.71498931967583,
+            "validation_fpr": 0.010718113612004287
+        }
+    },
+    "unsupported_classes": [
+        "Heartbleed",
+        "Infiltration"
+    ]
+}
