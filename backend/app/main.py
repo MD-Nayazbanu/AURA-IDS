@@ -15,6 +15,7 @@ from backend.app.drift_api import router as drift_router
 from backend.app.drift_api import update_drift_state
 from backend.app.adaptive_api import router as adaptive_router
 from backend.app.evaluation_api import router as evaluation_router
+from backend.app.sensor_manager import sensor_manager
 
 app = FastAPI(
     title="AURA-IDS",
@@ -120,7 +121,31 @@ def health_check():
         "selected_features": len(selected_features)
     }
 
+@app.get("/api/sensor/status")
+def sensor_status():
+    return sensor_manager.status()
 
+
+@app.post("/api/sensor/start")
+def start_sensor():
+    try:
+        return sensor_manager.start()
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail=str(exc)
+        ) from exc
+
+
+@app.post("/api/sensor/stop")
+def stop_sensor():
+    try:
+        return sensor_manager.stop()
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=str(exc)
+        ) from exc
 @app.post("/predict", response_model=PredictionResponse)
 def predict(request: PredictionRequest):
 
@@ -220,3 +245,6 @@ def get_events():
         "recent_attacks": list(recent_attacks),
         "prediction_counts": dict(prediction_totals)
     }
+@app.on_event("shutdown")
+def shutdown_sensor():
+    sensor_manager.stop()

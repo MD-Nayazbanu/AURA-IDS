@@ -223,6 +223,81 @@ async function postJSON(url,body){
  if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);
  return data;
 }
+
+function createSensorControls(){
+ const title=document.getElementById("security-title");
+ if(!title || document.getElementById("sensor-controls"))return;
+
+ const panel=document.createElement("div");
+ panel.id="sensor-controls";
+ panel.style.cssText="margin:16px 0;padding:14px;border:1px solid #dce4ed;border-radius:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
+
+ panel.innerHTML=`
+  <strong id="sensor-status">Checking sensor...</strong>
+  <button id="sensor-start" style="padding:9px 18px;border:0;border-radius:7px;background:#13845c;color:white;cursor:pointer">Start Monitoring</button>
+  <button id="sensor-stop" style="padding:9px 18px;border:0;border-radius:7px;background:#bd3540;color:white;cursor:pointer">Stop Monitoring</button>
+  <span id="sensor-details" style="font-size:12px;color:#64748b"></span>
+ `;
+
+ title.insertAdjacentElement("afterend",panel);
+
+ document.getElementById("sensor-start").addEventListener("click",async()=>{
+  const button=document.getElementById("sensor-start");
+  button.disabled=true;
+  try{
+   await postJSON("/api/sensor/start",{});
+   await loadSensorStatus();
+  }catch(e){
+   document.getElementById("sensor-status").textContent="Start failed: "+e.message;
+  }finally{
+   button.disabled=false;
+  }
+ });
+
+ document.getElementById("sensor-stop").addEventListener("click",async()=>{
+  const button=document.getElementById("sensor-stop");
+  button.disabled=true;
+  try{
+   await postJSON("/api/sensor/stop",{});
+   await loadSensorStatus();
+  }catch(e){
+   document.getElementById("sensor-status").textContent="Stop failed: "+e.message;
+  }finally{
+   button.disabled=false;
+  }
+ });
+}
+
+async function loadSensorStatus(){
+ createSensorControls();
+
+ try{
+  const data=await getJSON("/api/sensor/status");
+  const running=data.running===true;
+
+  document.getElementById("sensor-status").textContent=
+   running?"● Sensor is running":"○ Sensor is stopped";
+
+  document.getElementById("sensor-details").textContent=
+   running?"PID: "+data.pid+" · Wi-Fi interface":"Interface: "+data.interface;
+
+  document.getElementById("sensor-start").disabled=running;
+  document.getElementById("sensor-stop").disabled=!running;
+
+  document.getElementById("security-title").textContent=
+   running?"Live monitoring is active":"Live monitoring is not active";
+
+  document.getElementById("security-description").textContent=
+   running
+    ?"The sensor is capturing packets and forwarding completed flows for analysis."
+    :"Start live monitoring to begin analyzing network traffic.";
+
+ }catch(e){
+  document.getElementById("sensor-status").textContent=
+   "Sensor status unavailable: "+e.message;
+ }
+}
+
 async function refreshDashboard(){
  const connection=document.getElementById("connection-status");
  try{
@@ -232,9 +307,7 @@ async function refreshDashboard(){
   document.getElementById("benign-flows").textContent=data.benign_count??0;
   document.getElementById("attack-flows").textContent=data.attack_count??0;
   document.getElementById("alert-count").textContent=data.attack_count??0;
-  const active=data.monitoring_active===true;
-  document.getElementById("security-title").textContent=active?"Live monitoring is active":"Live monitoring is not active";
-  document.getElementById("security-description").textContent=active?"Network flows are being analyzed by the production IDS pipeline.":"Start the live monitoring service to begin analyzing network traffic.";
+  loadSensorStatus();
   const items=data.recent_predictions||[];
   document.getElementById("recent-table").innerHTML=renderRows(items.slice(0,8));
   document.getElementById("activity-table").innerHTML=renderRows(items);
@@ -324,6 +397,9 @@ loadUnknownInfo();
 loadDrift();
 loadAdaptive();
 loadEvaluation();
+createSensorControls();
+loadSensorStatus();
+setInterval(loadSensorStatus,2000);
 setInterval(refreshDashboard,2000);
 setInterval(loadDrift,5000);
 </script>

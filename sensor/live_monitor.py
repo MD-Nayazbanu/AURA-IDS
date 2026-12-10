@@ -34,6 +34,7 @@ HTTP_TIMEOUT_SECONDS = 15
 
 flow_queue = queue.Queue()
 stop_event = threading.Event()
+capture_stop_event = threading.Event()
 # Experimental concept-drift monitoring
 drift_monitor = PredictionDriftMonitor(
     delta=0.002,
@@ -194,6 +195,22 @@ def prediction_worker():
     print("[WORKER] Prediction worker stopped.")
 
 
+
+def control_worker():
+    """Accept graceful stop commands from the backend through stdin."""
+    while not stop_event.is_set():
+        command = sys.stdin.readline()
+
+        if not command:
+            return
+
+        if command.strip().upper() == "STOP":
+            print("\n[CONTROL] Stop requested by dashboard.")
+            capture_stop_event.set()
+            return
+
+
+
 def main():
     interface = (
         sys.argv[1] if len(sys.argv) > 1 else DEFAULT_INTERFACE
@@ -214,12 +231,21 @@ def main():
         daemon=False,
     )
     worker.start()
+    control_thread = threading.Thread(
+        target=control_worker,
+        name="AURA-Control-Worker",
+        daemon=True,
+    )
+    control_thread.start()
 
     meter = FlowMeter(on_flow_finalized=on_flow_finalized)
 
     try:
         print("[CAPTURE] Starting live packet capture...")
-        meter.start_live(interface=interface)
+        meter.start_live(
+            interface=interface,
+            stop_event=capture_stop_event,
+        )
 
     except KeyboardInterrupt:
         print("\n[CAPTURE] Stopping capture...")
